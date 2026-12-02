@@ -1,12 +1,16 @@
 <?php
 function order_return_balance($platform,$order,$pid){$refs=or_numbers($platform,$order);$balance=order_return_balance_exact($platform,$refs[0],$pid);foreach(array_slice($refs,1) as $ref)$balance['returned']+=order_return_balance_exact($platform,$ref,$pid)['returned'];$balance['remaining']=max(0,$balance['original']-$balance['returned']);return $balance;}
 function order_return_balance_exact($platform,$order,$pid){
- stock_platform($platform);$q=db()->prepare("SELECT COALESCE(SUM(qty),0) FROM outflows WHERE platform=? AND order_id=? AND product_id=? AND type='Order' AND reversed_by_request IS NULL");$q->execute([$platform,$order,$pid]);$original=(int)$q->fetchColumn();
- $q=db()->prepare('SELECT COALESCE(SUM(qty),0) FROM posted_returns WHERE platform=? AND original_ref=? AND product_id=? AND reversed=0');$q->execute([$platform,$order,$pid]);$returned=(int)$q->fetchColumn();
- $q=db()->prepare("SELECT COALESCE(SUM(qty),0) FROM inflows WHERE source_platform=? AND reference_no=? AND product_id=? AND type='Customer Return - Good' AND reversed_by_request IS NULL");$q->execute([$platform,$order,$pid]);$returned+=(int)$q->fetchColumn();
+ stock_platform($platform);
+ $q=db()->prepare("SELECT COALESCE(SUM(x.original),0) original,COALESCE(SUM(x.returned),0) returned FROM (
+ SELECT qty original,0 returned FROM outflows WHERE platform=? AND order_id=? AND product_id=? AND type='Order' AND reversed_by_request IS NULL
+ UNION ALL SELECT 0,qty FROM posted_returns WHERE platform=? AND original_ref=? AND product_id=? AND reversed=0
+ UNION ALL SELECT 0,qty FROM inflows WHERE source_platform=? AND reference_no=? AND product_id=? AND type='Customer Return - Good' AND reversed_by_request IS NULL
+ UNION ALL SELECT 0,qty FROM non_sellable WHERE platform=? AND order_id=? AND product_id=? AND origin='Customer Return' AND reversed_by_request IS NULL
+ ) x");$q->execute(array_merge(...array_fill(0,4,[$platform,$order,$pid])));$sum=$q->fetch();$original=(int)$sum['original'];$returned=(int)$sum['returned'];
  // Staged legacy returns did not retain source_platform; their batch metadata retains it.
  $q=db()->prepare("SELECT i.qty,b.result_json FROM inflows i JOIN inflow_batches b ON b.id=i.batch_id WHERE i.reference_no=? AND i.product_id=? AND i.type='Customer Return - Good' AND COALESCE(i.source_platform,'')='' AND i.reversed_by_request IS NULL");$q->execute([$order,$pid]);foreach($q as $r)if((json_decode($r['result_json'],true)['return_platform']??'')===$platform)$returned+=(int)$r['qty'];
- $q=db()->prepare("SELECT COALESCE(SUM(qty),0) FROM non_sellable WHERE platform=? AND order_id=? AND product_id=? AND origin='Customer Return' AND reversed_by_request IS NULL");$q->execute([$platform,$order,$pid]);$returned+=(int)$q->fetchColumn();return ['original'=>$original,'returned'=>$returned,'remaining'=>max(0,$original-$returned)];
+ return ['original'=>$original,'returned'=>$returned,'remaining'=>max(0,$original-$returned)];
 }
 function return_batch($id,$lock=false){$q=db()->prepare('SELECT * FROM return_batches WHERE id=?'.($lock?' FOR UPDATE':''));$q->execute([$id]);$b=$q->fetch();if(!$b)throw new Exception('Return upload not found.');return $b;}
 function return_match($item){if($mapped=product_code_lookup($item))return $mapped;$q=db()->prepare('SELECT id FROM products WHERE active=1 AND (master_sku=? OR normalized_name=?)');$q->execute([trim($item),norm($item)]);$rows=$q->fetchAll();return count($rows)===1?(int)$rows[0]['id']:0;}

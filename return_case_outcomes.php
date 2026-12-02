@@ -32,9 +32,9 @@ function rf_accepted_return_totals($t,$saved=null){
  ksort($expected,SORT_NUMERIC);return $expected;
 }
 function rf_order_return_completed($o){$saved=rf_journal()[hash('sha256',$o['platform'].'|'.$o['order_no'])]??[];if(!rf_return_accepted_record($saved))return false;return (bool)rf_accepted_return_totals(rf_target(['platform'=>$o['platform'],'order'=>$o['order_no']]),$saved);}
-function rf_sync_accepted_returns(){
+function rf_sync_accepted_returns($candidates=null){
  static $running=false;if($running||!can_action('return_confirm'))return;$running=true;
- try{foreach(rf_journal() as $saved){if(!rf_return_accepted_record($saved)||rf_claim_settled($saved))continue;$o=om_find($saved['platform'],om_shops()[$saved['platform']]??'',$saved['order']);if(!$o||$o['posting']!=='Posted')continue;if($o['monitoring']==='Resolved'&&$o['aftersales_resolution']==='Receipt Linked'&&empty($o['exception_text'])&&($saved['case_status']??'')==='Resolved')continue;
+ try{$journal=rf_journal();$candidates=$candidates??pq_sync_candidates($journal);foreach($journal as $saved){if(!rf_return_accepted_record($saved)||rf_claim_settled($saved))continue;$o=$candidates[hash('sha256',$saved['platform'].'|'.$saved['order'])]??null;if(!$o||$o['posting']!=='Posted')continue;if($o['monitoring']==='Resolved'&&$o['aftersales_resolution']==='Receipt Linked'&&empty($o['exception_text'])&&($saved['case_status']??'')==='Resolved')continue;
  process_transaction(function()use($saved,$o){om_order($o['id'],true);unset($GLOBALS['RF_JOURNAL'],$GLOBALS['RI_SCOPES']);$t=rf_target($saved);$latest=rf_journal()[$t['key']]??[];if(rf_claim_settled($latest))return;$totals=rf_accepted_return_totals($t,$latest);if(!$totals)return;$o=$t['o'];$reported=oa_reported($o);if(!oa_deferred($reported['status']))return;
  $prior=ri_scope($o);if($reported['status']==='Return / Refund'&&(empty($prior['closed_return'])||$prior['totals']!=$totals))ri_save($o,['source'=>'Accepted completed return - existing receipt reconciliation','totals'=>$totals,'file_totals'=>$prior['file_totals']??om_existing_totals($o['id']),'previous_scope'=>$prior,'closed_return'=>true,'snapshot'=>$reported['snapshot'],'verified_by'=>current_user()['id'],'verified_at'=>date('Y-m-d H:i:s'),'reason'=>'Existing accepted return is complete against posted receipts.','stock_changed'=>false]);
  om_query("UPDATE om_orders SET status_changed_at=IF(platform_status<>?,NOW(),status_changed_at),platform_status=?,monitoring='Resolved',aftersales_resolution='Receipt Linked',exception_text='',revision=revision+1 WHERE id=?",[$reported['status'],$reported['status'],$o['id']]);om_query('UPDATE om_alerts SET resolved=1 WHERE order_id=?',[$o['id']]);
@@ -43,4 +43,7 @@ function rf_sync_accepted_returns(){
  });
  }}finally{$running=false;}
 }
-function rf_sync_return_resolutions(){rf_sync_approved_claims();rf_sync_accepted_returns();}
+function rf_sync_return_resolutions(){
+ if(!can_action('return_confirm'))return;$render=!empty($GLOBALS['RS8_RENDER_PASS'])&&!db()->inTransaction();if($render&&!empty($GLOBALS['RF_SYNC_RENDER_DONE']))return;
+ $candidates=pq_sync_candidates(rf_journal());rf_sync_approved_claims($candidates);rf_sync_accepted_returns($candidates);if($render)$GLOBALS['RF_SYNC_RENDER_DONE']=true;
+}

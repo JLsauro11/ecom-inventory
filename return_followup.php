@@ -12,9 +12,9 @@ function rf_settle_approved_order($t,$reason){
  om_query("UPDATE om_orders SET status_changed_at=IF(platform_status<>?,NOW(),status_changed_at),platform_status=?,monitoring='Resolved',aftersales_resolution=?,exception_text='',revision=revision+1 WHERE id=?",[$r['status'],$r['status'],$resolution,$o['id']]);
  om_query('UPDATE om_alerts SET resolved=1 WHERE order_id=?',[$o['id']]);om_event($o['id'],null,'Approved claim automatically resolved',['reason'=>$reason,'payment_outcome'=>'Seller Paid / Compensated','case_status'=>'Resolved','stock_changed'=>false,'actual_receipts_retained'=>$hasReceived]);
 }
-function rf_sync_approved_claims(){
+function rf_sync_approved_claims($candidates=null){
  static $running=false;if($running||!can_action('return_confirm'))return;$running=true;
- try{foreach(rf_journal() as $saved){if(!rf_claim_settled($saved))continue;$o=om_find($saved['platform'],om_shops()[$saved['platform']]??'',$saved['order']);if(!$o)continue;if($o['monitoring']==='Resolved'&&$o['aftersales_resolution']!=='Return Expected'&&($saved['case_status']??'')==='Resolved')continue;
+ try{$journal=rf_journal();$candidates=$candidates??pq_sync_candidates($journal);foreach($journal as $saved){if(!rf_claim_settled($saved))continue;$o=$candidates[hash('sha256',$saved['platform'].'|'.$saved['order'])]??null;if(!$o)continue;if($o['monitoring']==='Resolved'&&$o['aftersales_resolution']!=='Return Expected'&&($saved['case_status']??'')==='Resolved')continue;
  process_transaction(function()use($saved,$o){om_order($o['id'],true);unset($GLOBALS['RF_JOURNAL']);$t=rf_target($saved);$latest=rf_journal()[$t['key']]??[];if(!rf_claim_settled($latest))return;rf_settle_approved_order($t,'Existing approved claim: paid / compensated; automatic closure.');
  if(($latest['case_status']??'')!=='Resolved'){ $d=$latest;unset($d['event_id'],$d['actor'],$d['recorded_at']);$d['previous']=['inspection'=>$latest['inspection'],'claims'=>$latest['claims']];$d['case_status']='Resolved';$d['payment_outcome']='Seller Paid / Compensated';$d['entry_mode']='Existing approved claim automatically resolved; original approval and evidence retained.';if(!$t['receipts']&&!$t['legacy']&&!$t['wrong']){$d['inspection']='Not Required — No Physical Return';$d['resolution']='No Physical Return Required';}om_event($o['id'],null,'Return follow-up workflow',$d);unset($GLOBALS['RF_JOURNAL']);audit('Resolve existing approved claim','Return',$t['order'],'Automatic paid claim resolution; no stock change.');}
  });
@@ -73,8 +73,8 @@ function rf_save($input,$file=null){rf_require(true);return process_transaction(
  $d['previous']=['inspection'=>$inspection,'claims'=>'Claim Filed'];$d['entry_mode']='Approval recorded together with filing';
  }om_event($t['o']['id']??null,null,'Return follow-up workflow',$d);unset($GLOBALS['RF_JOURNAL']);if(rf_claim_settled($d))rf_settle_approved_order(rf_target($input),'Claim Approved means seller paid / compensated; automatic resolution.');audit('Update return inspection / claims','Return',$t['order'],$inspection.'; '.$claims.'; '.$remarks.'; no stock change.');return $t;});}
 function rf_physical_pending($o){return $o&&(oc_return_pending($o)||($o['posting']!=='Posted'&&oa_reported($o)['status']==='Return / Refund'&&$o['monitoring']!=='Resolved'));}
-function rf_followup_pending($t,$physicalPending=false){
- $s=rf_state($t);$claimsPending=in_array($s['claims'],['For Filing of Claim','Claim Filed','Rejected'],true);
+function rf_followup_pending($t,$physicalPending=false,$state=null){
+ $s=$state??rf_state($t);$claimsPending=in_array($s['claims'],['For Filing of Claim','Claim Filed','Rejected'],true);
  if(rf_claim_settled($s['saved'])||rf_accepted_return_totals($t,$s['saved']))return false;
  return $physicalPending||$claimsPending||$s['inspection']==='For Inspection';
 }
@@ -82,13 +82,14 @@ function rf_queue(){
  if(!om_ready())return [];$rows=[];$seen=[];$journal=rf_journal();
  foreach(om_query('SELECT * FROM om_orders ORDER BY fulfillment_date,id') as $o){
   $key=hash('sha256',$o['platform'].'|'.$o['order_no']);$saved=$journal[$key]??[];
+  if(rf_claim_settled($saved))continue;$reported=oa_reported($o);if(!oa_deferred($reported['status'])&&!in_array($saved['claims']??'',['For Filing of Claim','Claim Filed','Rejected'],true)&&($saved['inspection']??'')!=='For Inspection')continue;
   $pending=rf_physical_pending($o);
   if(!$pending&&!in_array($saved['claims']??'',['For Filing of Claim','Claim Filed','Approved','Rejected'],true)&&($saved['inspection']??'')!=='For Inspection')continue;
   $t=rf_target(['platform'=>$o['platform'],'order'=>$o['order_no']]);$seen[$key]=true;
-  if(rf_followup_pending($t,$pending))$rows[]=['target'=>$t,'state'=>rf_state($t),'reported'=>oa_reported($o)['status']];
+  $state=rf_state($t);if(rf_followup_pending($t,$pending,$state))$rows[]=['target'=>$t,'state'=>$state,'reported'=>$reported['status']];
  }
- foreach($journal as $key=>$saved)if(!isset($seen[$key])&&in_array($saved['claims'],['For Filing of Claim','Claim Filed','Approved','Rejected'],true)){
-  $t=rf_target($saved);$seen[$key]=true;if(rf_followup_pending($t))$rows[]=['target'=>$t,'state'=>rf_state($t),'reported'=>'Actual return'];
+ foreach($journal as $key=>$saved)if(!rf_claim_settled($saved)&&!isset($seen[$key])&&in_array($saved['claims'],['For Filing of Claim','Claim Filed','Approved','Rejected'],true)){
+  $t=rf_target($saved);$seen[$key]=true;$state=rf_state($t);if(rf_followup_pending($t,false,$state))$rows[]=['target'=>$t,'state'=>$state,'reported'=>'Actual return'];
  }
  if(ix_cases_ready())foreach(om_query('SELECT DISTINCT platform,order_no FROM return_investigations') as $c){
   $key=hash('sha256',$c['platform'].'|'.$c['order_no']);if(isset($seen[$key])||($journal[$key]['claims']??'')==='Closed')continue;

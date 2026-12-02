@@ -61,7 +61,7 @@ function adjust_platform_qty($platform,$pid,$delta){$cur=platform_qty($platform,
 function validate_allocation_total($pid,$newPlatformQty=null,$platform=null){$s=stock_row($pid);$total=0;foreach(['Lazada','Shopee','TikTok','Website'] as $p){$q=platform_qty($p,$pid);if($p===$platform && $newPlatformQty!==null)$q=(int)$newPlatformQty;$total+=$q;}if($total!==$s['current'])throw new Exception('Platform allocation must equal current sellable stock. Sellable: '.$s['current'].', requested allocation total: '.$total.'.');return true;}
 
 function product_options(){return db()->query("SELECT id,master_sku,name,brand,category,main_category,variant,COALESCE(low_stock_threshold,10) low_stock_threshold FROM products WHERE active=1 ORDER BY brand,name")->fetchAll();}
-function product_json(){return json_encode(array_map(function($p){$p['brand']=inventory_filter_brand($p['brand']);return $p;},product_options()),JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP);}
+function product_json($products=null){return json_encode(array_map(function($p){$p['brand']=inventory_filter_brand($p['brand']);return $p;},$products??product_options()),JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP);}
 
 class XlsxReader{
  public static function xml($source){if(!is_string($source)||stripos($source,'<!DOCTYPE')!==false||stripos($source,'<!ENTITY')!==false)throw new Exception('Workbook XML is invalid or contains unsupported entities.');$d=new DOMDocument();$previous=libxml_use_internal_errors(true);try{if(!$d->loadXML($source,LIBXML_NONET))throw new Exception('Workbook XML could not be read.');}finally{libxml_clear_errors();libxml_use_internal_errors($previous);}return new DOMXPath($d);}
@@ -320,3 +320,5 @@ require_once __DIR__.'/return_case_outcomes.php';
 require_once __DIR__.'/return_operations_audit.php';
 
 require_once __DIR__.'/restricted_recovery.php';
+
+require_once __DIR__.'/page_query_helpers.php';
