@@ -1,4 +1,15 @@
 <?php
+// Lookup is a read-only chooser. Validation/posting still require an exact original Order ID.
+function ur_entry_lookup($platform,$reference){
+ ur_require();$platform=stock_platform($platform);$reference=ur_tracking_no($reference);if($reference==='')throw new Exception('Enter an Order ID or tracking number.');
+ if($platform!=='TikTok'||om_find($platform,om_shops()[$platform],$reference))return ['source'=>ur_lookup($platform,$reference)];
+ $owners=or_tracking_owners($platform,om_shops()[$platform],[$reference]);if(count($owners)<2)return ['source'=>ur_lookup($platform,$reference)];
+ $keys=array_values(array_unique(array_map(fn($o)=>tc_key($o)??'unknown:'.$o['id'],$owners)));
+ if(count($keys)!==1||!tc_key($owners[0]))throw new Exception('This tracking matches orders without one verified combined Package ID. Use the exact original Order ID.');
+ if(count($owners)>30)throw new Exception('This shipment has more than 30 orders. Receive by exact Order ID in separate batches.');
+ $candidates=[];foreach($owners as $o){$source=null;$error='';try{$source=ur_lookup($platform,$o['order_no']);}catch(Throwable $e){$error=safe_error_message($e);}$candidates[]=['order'=>$o['order_no'],'source'=>$source,'message'=>$error];}
+ return ['combined'=>true,'tracking'=>$reference,'package_ids'=>or_info($owners[0])['package_ids'],'candidates'=>$candidates];
+}
 function ur_is_batch($b){$rows=json_decode($b['rows_json']??'[]',true)?:[];return !empty($rows[0]['unified_return']);}
 function ur_require(){if(!can_action('return_confirm'))throw new Exception('Return receiving access required.');}
 function ur_owner($b){ur_require();if(!ur_is_batch($b)||$b['status']!=='Review'||(access_profile()!=='Admin'&&(int)$b['created_by']!==current_user()['id']))throw new Exception('Only the preparer or Admin can change this unposted return batch.');}

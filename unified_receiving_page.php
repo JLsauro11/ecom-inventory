@@ -1,5 +1,5 @@
 <?php
-function ur_assets(){static $done=false;if($done)return;$done=true;oi_assets();echo '<link rel="stylesheet" href="assets/unified_receiving.css?v=5.9.70"><script src="assets/unified_receiving.js?v=5.9.51" defer></script>';}
+function ur_assets(){static $done=false;if($done)return;$done=true;oi_assets();echo '<link rel="stylesheet" href="assets/unified_receiving.css?v=5.9.77"><script src="assets/unified_receiving.js?v=5.9.77" defer></script>';}
 function ur_workspace(){
  ur_assets();if(can_action('return_confirm'))rf_sync_return_resolutions();$view=$_GET['manual_view']??'receive';if(!is_string($view)||!in_array($view,['receive','followup','history'],true))$view='receive';if(!empty($_GET['ur_edit'])||!empty($_GET['ur_order_id']))$view='receive';
  echo '<section class="ur-workspace"><div class="ur-workspace-heading"><details class="ur-tools"><summary>More Options</summary><div><a href="?page=wrong_returns">Wrong Item / Claims Cases</a>';if(access_page_allowed('return_audit'))echo '<a href="?page=return_audit">Good Item Return Audit</a>';if(access_page_allowed('return_followup'))echo '<a href="?page=return_operations_audit">Check Existing Returns</a>';echo '</div></details><nav class="ur-workspace-tabs" aria-label="Manual Inflow views">';
