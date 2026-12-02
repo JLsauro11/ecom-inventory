@@ -322,3 +322,5 @@ require_once __DIR__.'/return_operations_audit.php';
 require_once __DIR__.'/restricted_recovery.php';
 
 require_once __DIR__.'/page_query_helpers.php';
+
+require_once __DIR__.'/tiktok_combined.php';

@@ -42,3 +42,4 @@
 @media(max-width:480px){.gmt-status-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .gmt-status-tab>.gmt-status-label{padding:0;min-height:46px;font-size:16px;line-height:1.4;display:flex;align-items:center;justify-content:center;background:transparent;color:inherit;border-radius:0}
+.tc-order-ids{display:flex;flex-direction:column;gap:5px;margin:10px 0;overflow-wrap:anywhere}.tc-member{padding:10px 0;border-bottom:1px solid #e6edf4}.tc-member:last-child{border-bottom:0}.tc-combined td{vertical-align:top}.tc-order-menu summary{white-space:nowrap;cursor:pointer;color:#153b65}.tc-combined details{margin-top:8px}.tc-combined .badge{margin-bottom:5px}
