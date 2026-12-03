@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.79 Verified Shared References for Combined Returns - 2026-12-02",
-  "requires": "V5.9.77 application files. Includes V5.9.78 Order Cards and verified combined return references; no schema or automatic stock posting.",
+  "build": "V5.9.80 Order and Tracking in Stock Movements - 2026-12-03",
+  "requires": "V5.9.79 application files. Read-only movement identity projection; no schema or stock posting.",
   "files": {
     "order_monitor_cards.php": "e684844e9893eda57391af30dbebc3f7abb88588d871b0b24ba5b9374352274e",
     "assets/order_monitor_cards.css": "36fb9eaa893f6c2be00998a774355cf272011616df3371fc88d8ada0cd30be77",
@@ -185,7 +185,7 @@
     "inventory_count_legacy_endpoint.php": "9a46a16f9bdc93d267429b548fa538d59b9c2418075bd2722f0f19d9354887ac",
     "inventory_count_legacy_page.php": "90eb13cc63f3979b5c3bd5e49ceee61a2dee08fb7012c35a11b8f518f6998a16",
     "inventory_count_page.php": "cd20146409b06ed197eb8581c861301801bddbeee362d6f4dca82880167ccd99",
-    "inventory_reports.php": "1dcd74f67437e8186b20540daf8d51dd07edd09e222e13ef49e495473f3bcb13",
+    "inventory_reports.php": "606a5bb075ddf042a399f231b7a4857de8ec7080b6f40661056d3683400e2c4e",
     "inventory_reset.php": "200ea20acccbdb657b5a85d9d1bb9bfeb07a1046c79888423594b7caaeaa4aa6",
     "inventory_reset_controls.php": "3606eacfacaa1b4db4bf32147a93e086d24121b7d04a91afbb60e74069875806",
     "inventory_reset_page.php": "a43d189d3aaa339e0b39646bb0b48b085ed42c26b0b261681888946277731d65",
