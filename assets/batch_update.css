@@ -26,3 +26,5 @@
 /* Keep the page-size selector first, with its label on the right. */
 body .content .rs8-pagination .pagination-size-label{display:inline-flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap;width:auto;margin:0}
 body .content .rs8-pagination .pagination-size-label select{order:-1;flex:0 0 76px;margin:0}
+
+.batch-form form[data-batch-kind="Platform Transfer"] .batch-fields{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.batch-form form[data-batch-kind="Platform Transfer"] .batch-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.batch-form form[data-batch-kind="Platform Transfer"] .batch-fields{grid-template-columns:1fr}}
