@@ -324,3 +324,7 @@ require_once __DIR__.'/restricted_recovery.php';
 require_once __DIR__.'/page_query_helpers.php';
 
 require_once __DIR__.'/tiktok_combined.php';
+
+require_once __DIR__.'/performance_reports.php';
+require_once __DIR__.'/performance_page.php';
+require_once __DIR__.'/performance_exports.php';

@@ -1,4 +1,5 @@
 <?php
+if(($_GET['report']??'')==='performance'){perf_page();return;}
 if(!adjustments_ready()){echo '<div class="alert warn">Ask Admin to run upgrade_adjustments_reports.php.</div>';return;}
 if(in_array($_GET['report']??'',['order_monitor','order_reservations'],true)){echo '<link rel="stylesheet" href="assets/order_monitor.css">';if(($_GET['report']??'')==='order_reservations')$_GET['report_view']='reservations';om_monitor_page(true);return;}
 try{$reportInput=$_GET;if(!in_array($reportInput['report']??'overview',['audit','uploads','reversals','closing'],true))unset($reportInput['q']);$f=report_filters($reportInput);$f['report']=$f['report']?:'overview';$r=inventory_report_build($f);$titles=report_titles();$group='Overview';foreach(access_report_catalog() as $g=>$rs)if(isset($rs[$f['report']]))$group=$g;
