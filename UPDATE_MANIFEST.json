@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.83 Inventory and Sales Performance Reports - 2026-12-05",
-  "requires": "V5.9.82 application files. On-demand read-only reports; versioned baseline planning in existing settings. No schema upgrade or automatic inventory posting.",
+  "build": "V5.9.84 Full and Partial Returns with Split Conditions - 2026-12-05",
+  "requires": "V5.9.83 application files. Explicit full/partial scope, expected-quantity validation and condition splits. No schema upgrade or automatic stock posting.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -114,8 +114,8 @@
     "assets/typography.css": "93c3739b6d43d619dc49708e6a5781f40f3a54a744ee1569b461afa865b4338d",
     "assets/ui_prompts.css": "7125ea25d0b415c605ad0996349ae42985b3f67cc48e7370024286cc636f362b",
     "assets/ui_prompts.js": "afd748e9aeea89336a30a3a195108d732432c10b6066c489d4c2fb62b1a750fd",
-    "assets/unified_receiving.css": "6f015eb4c26461fc89f5e68a2fcf450bc901e764c9ae0a167916cff453746147",
-    "assets/unified_receiving.js": "3113f42989eea729dabc41db5f9e8542a988708d838c3c8dd101dd40af46d58b",
+    "assets/unified_receiving.css": "05f4ed3e62a1abd06276affd9ead58d4e42371bd5f532a81b1eb2f7a558bee41",
+    "assets/unified_receiving.js": "47570a9a721c680bb744b69257cf79598f8a577a63b47a302dc5bddfdfb1b6c2",
     "assets/unlinked_returns.js": "e6d2d3ef9c45d228876f7b39367c96e4c65edba90f4276753f88278fa313ba2e",
     "assets/usability.css": "3828371ab617381fb27460f49dac9496461e42112a14c92f6dd838f0f3e0e4cb",
     "assets/usability.js": "b90249d4f2c0178058b7fdeb8aed3c984e4abed43f2f0e1338d82d4415d7625a",
@@ -193,7 +193,7 @@
     "inventory_reset_page.php": "a43d189d3aaa339e0b39646bb0b48b085ed42c26b0b261681888946277731d65",
     "item_code_controls.php": "a9ad3bbc93f7fd2a574f3aaa09d0057c93249bad36364d94cc166aec2b9e9966",
     "item_code_update.php": "63fd5dec11a5b382c174b0099dad4b095ad91dd8562193bd0919b69895ddf0b5",
-    "lib.php": "b980aeda95eac8be76c2ad8511de684adb6c1c6e4dc848eaa5bfda0561b2fcde",
+    "lib.php": "58e3ba53d3e01511b104b40070cde9333e801001c917dd04e25a51e0e09c9d10",
     "login.php": "9393f91f39616a2c266766c222aab4399f302d5a4cd74114fd7518f83b41f5b5",
     "login_a_shell.php": "7a98ec7bb887261f4215e49ba0048c9716b58047e1dab6ce57aadd67bdefe089",
     "logout.php": "b64065c93e3054de6d6cef1fda6e580e0f377f2a449592551d0d89131b5e0acc",
@@ -688,9 +688,9 @@
     "threshold_panel.php": "bd1a24baee071144fda227e8bf2570e826a7f6eed6b660ea2391c92f2d61e2ae",
     "threshold_view.php": "b2ee6ddccc17172078a019076d30cc87e5f9e1546c18e536f954786ba5efa9b2",
     "ui_prompts.php": "c5717aa96eb3f4f61ba9a506c8c15d4adb1a2508a505886f94a278c5fcb5873d",
-    "unified_receiving.php": "25b927aa85f6e35096e6f2b21ced27ebb5f23dce1bc1f1c9277315406a40d72b",
+    "unified_receiving.php": "dc098498c309e1208c6eab70d5e14cdc5d57e4400acc9849a73edf2d05157bba",
     "unified_receiving_action.php": "873c149db6e78ba729f1ceb31f747e695c0871145577e20f8f12e1497efbfdd6",
-    "unified_receiving_page.php": "ff69111b9473e2fc1aaff2315d267413854365be438d44fd2b0ad8d33ad7a585",
+    "unified_receiving_page.php": "35fb9a76e23e00e03a4ae79b00a72e0be6ba5b04c8ecf27d082456be152ef500",
     "unlinked_returns.php": "2f2f38f9af4a0706d70afc4b5dc4716204d26f8c50b0a07f37ed370615d4e4c8",
     "update_check.php": "4fda3b014f444f803479fe84d4ce4de77179b2989de7f1fbe3279ad8bb967ed7",
     "upgrade_adjustments_reports.php": "f7639694043078f824848438c965bd2a8b6a53469bc8d4f2abec6748ac676c2e",
@@ -721,6 +721,7 @@
     "performance_exports.php": "476edb75212f5af60286b2fa92f0476844ed332eb9192918152b78d8b96d056a",
     "performance_report_action.php": "d4c69b4f89f96bdad9d1d555992531c56f2cc175c34274716f39a7f89e504250",
     "assets/performance_reports.css": "69426a16963e591291f81ecd755b4ebe0410c76dbc2bf761c05136c19c515cb9",
-    "assets/performance_reports.js": "4a8ce58303302c665a23ac5f5ec571cc6598de2728fa01e42884add2b4ddd482"
+    "assets/performance_reports.js": "4a8ce58303302c665a23ac5f5ec571cc6598de2728fa01e42884add2b4ddd482",
+    "return_quantity_controls.php": "271f776f9ec02d52701b3d2251a5003bf59b9b4ad6df00230ef200e6b6ee9b4a"
   }
 }

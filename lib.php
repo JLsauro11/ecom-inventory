@@ -328,3 +328,5 @@ require_once __DIR__.'/tiktok_combined.php';
 require_once __DIR__.'/performance_reports.php';
 require_once __DIR__.'/performance_page.php';
 require_once __DIR__.'/performance_exports.php';
+
+require_once __DIR__.'/return_quantity_controls.php';
