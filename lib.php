@@ -332,3 +332,5 @@ require_once __DIR__.'/performance_exports.php';
 require_once __DIR__.'/return_quantity_controls.php';
 
 require_once __DIR__.'/unified_wrong_returns.php';
+
+require_once __DIR__.'/nonsellable_sources.php';
