@@ -15,7 +15,7 @@ function om_shop($platform,$shop){stock_platform($platform);if((om_shops()[$plat
 
 function om_query($sql,$args=[]){$q=db()->prepare($sql);$q->execute($args);return $q;}
 
-function om_event($order,$upload,$type,$details){om_query('INSERT INTO om_events(order_id,upload_id,event_type,details_json,user_id) VALUES(?,?,?,?,?)',[$order,$upload,$type,json_encode($details,JSON_UNESCAPED_UNICODE),current_user()['id']?:null]);}
+function om_event($order,$upload,$type,$details){om_query('INSERT INTO om_events(order_id,upload_id,event_type,details_json,user_id) VALUES(?,?,?,?,?)',[$order,$upload,$type,json_encode($details,JSON_UNESCAPED_UNICODE),current_user()['id']?:null]);if(function_exists('pk_index_order')&&in_array($type,['Order references updated','Order registered','Late order registered','Historical posting linked'],true))pk_index_order($order,$type==='Order references updated'?($details['after_refs']??null):null);}
 
 function om_order($id,$lock=false){$r=om_query('SELECT * FROM om_orders WHERE id=?'.($lock?' FOR UPDATE':''),[(int)$id])->fetch();if(!$r)throw new Exception('Order not found.');return $r;}
 

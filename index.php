@@ -1,5 +1,6 @@
 <?php
 require __DIR__.'/lib.php';require_login();require_once __DIR__.'/role_ui.php';require_once __DIR__.'/sidebar_platforms.php';require_once __DIR__.'/ui_prompts.php';require_once __DIR__.'/beginning_workspace.php';ob_start('ui_feedback_html');$GLOBALS['RS8_RENDER_PASS']=true;$pdo=db();$u=current_user();if(setting('schema_version','0')!=='5'){if($u['role']==='Admin'){header('Location: upgrade_v5.php');exit;}exit('Ask your administrator to run upgrade_v5.php before opening the updated system.');}$page=$_GET['page']??'dashboard';if(!product_categories_ready()){if($u['role']==='Admin'){header('Location: upgrade_v5.php');exit;}exit('Ask your administrator to run the updated V5 upgrade for product categories.');}if(!inventory_update_ready()){if($u['role']==='Admin'){header('Location: upgrade_v5.php');exit;}exit('Ask your administrator to run the latest V5 upgrade.');}if(!inflow_controls_ready()||!complete_update_ready()){if($u['role']==='Admin'){header('Location: upgrade_v5.php');exit;}exit('Ask your administrator to run the latest database upgrade.');}$products=product_options();$flash=getFlash();require_once __DIR__.'/brand_filter.php';$selectedBrand=is_string($_GET['brand']??null)?trim($_GET['brand']):'';$selectedBrand=$selectedBrand===''?'':inventory_filter_brand($selectedBrand);$selectedMain=is_string($_GET['main_category']??null)?$_GET['main_category']:'';$selectedSub=is_string($_GET['subcategory']??null)?$_GET['subcategory']:'';$brandProducts=inventory_filtered_products($products);$brandQuery='&'.http_build_query(['brand'=>$selectedBrand,'main_category'=>$selectedMain,'subcategory'=>$selectedSub]);
+if($page==='packing'){header('Location: packer.php');exit;}
 if($page==='warranty'&&($_GET['view']??'')!=='history'){header('Location: index.php?page=warranty_cases');exit;}
 if($page==='studio'&&isset($_GET['studio_export'])){ob_end_clean();studio_export($_GET['studio_export']);exit;}
 if($page==='stocks'&&($_GET['download']??'')==='xlsx'){ob_end_clean();cs_download_stocks($brandProducts);exit;}
@@ -20,7 +21,7 @@ require_once __DIR__.'/outflow_global_rule.php';
 $adminPendingRequests=$u['role']==='Admin'?admin_requests_pending_count():0;
 $nav=[
  ['dashboard','Dashboard','⌂'],
- ['inventory_group','Inventory',''],['stocks','Current Stocks','▣'],['beginning','Beginning Balance','▥'],['inflow','Inflow','＋'],['outflow','Outflow','−'],['order_monitor','Order Monitoring','▤'],['nonsellable','Non-Sellable','↩'],
+ ['inventory_group','Inventory',''],['stocks','Current Stocks','▣'],['beginning','Beginning Balance','▥'],['inflow','Inflow','＋'],['outflow','Outflow','−'],['order_monitor','Order Monitoring','▤'],['packing','Packing & Performance','▤'],['nonsellable','Non-Sellable','↩'],
  ['warranty_cases','Warranty Cases','▤'],['studio','Studio Stocks','▤'],['borrowed','Borrowed Items','⇄'],
  ['platform_group','Platform Inventory',''],['platform_inventory','Lazada / Shopee / TikTok','▦'],['transfers','Stock Transfer','⇄'],['file_generator','Platform File Generator','⇩'],
  ['products_group','Products',''],['products','Product Master','▦'],['mapping','Platform Mapping','↔'],
@@ -54,7 +55,8 @@ elseif($page==='order_return'){if(ur_is_batch(return_batch((int)($_GET['id']??0)
 elseif($page==='return_followup'){try{rf_page();}catch(Throwable $ex){echo '<div class="alert danger">'.e(safe_error_message($ex)).'</div>';}}
 elseif($page==='return_audit'){try{rc_page();}catch(Throwable $ex){echo '<div class="alert danger">'.e(safe_error_message($ex)).'</div>';}}
 elseif($page==='warranty_cases'){try{wc_page();}catch(Throwable $ex){echo '<div class="alert danger">'.e(safe_error_message($ex)).'</div>';}}
-elseif($page==='warranty'){require __DIR__.'/warranty_page.php';}
+elseif($page==='packing'){header('Location: packer.php');exit;}
+if($page==='warranty'){require __DIR__.'/warranty_page.php';}
 elseif($page==='stock_exceptions'){if(process_ready())require __DIR__.'/negative_page.php';else echo '<div class="alert warn">Run the Admin upgrade first.</div>';}
 elseif($page==='borrowed'){if(process_ready())require __DIR__.'/borrowed_page.php';else echo '<div class="alert warn">Run the current Admin upgrade to enable Borrowed Items.</div>';}
 elseif($page==='stock_batch'){try{workflow_page((int)($_GET['id']??0));}catch(Throwable $ex){echo '<div class="alert danger">'.e(safe_error_message($ex)).'</div>';}}
