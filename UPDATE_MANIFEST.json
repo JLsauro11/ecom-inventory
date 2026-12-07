@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.87 Mobile Packing, Parcel Traceability & Packer Performance - 2026-12-07",
-  "requires": "Installed V5.9.86 application. Admin activates additive pk_* schema and indexes existing orders in Module Setup. PHP GD + private photo directory + HTTPS for phone scanning. No inventory changes from installation or packing documentation.",
+  "build": "V5.9.88 Complete Access Profile Picker - 2026-12-07",
+  "requires": "Installed V5.9.87. Access Profile picker and backend validation share one complete profile list, including Fulfillment Packer and Live Producer. File-only update; no stock, account assignment or database changes.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -44,7 +44,7 @@
     "Install_Order_Monitoring_Schedule.ps1": "b536ed83efdb181a947f31963631e1d6510fc9e506689eaef531994df01e28fa",
     "ORDER_MONITORING_GUIDE.txt": "2354ac7e63102978eb97b25c678e93924bdf9135a90f03f61b6aa53711d6c864",
     "access_policy.php": "c2ca8c97f0a39080687a79dc482e9446b09f3ae92fae24057211859044398bd0",
-    "access_roles.php": "6e84192e62efa02bbf3933615ae3235ea72d1b439766a81432a5caeb3b2e2d9d",
+    "access_roles.php": "0d110dc6f166e0e8b57e552f159cce98224135f4c8c21573d581e77772bf3146",
     "account.php": "129c46620e1880d92d9521c16d39de0c3a3b5c5f34a37114ce15dabccc36eec3",
     "account_password.php": "03192737e5cebb9a22ee139ef634a59ce12df5415b02a2482caa7cab6218e047",
     "actions.php": "27c3de13831608beccbd51561c3a7fa1128af4ec4e6d07c472d19415b7642f03",
