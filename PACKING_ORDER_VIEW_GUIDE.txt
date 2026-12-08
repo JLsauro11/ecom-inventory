@@ -1,0 +1,26 @@
+RS8 V5.9.90 - Packing Lookup Database Compatibility & Read-only Order Details
+8 December 2026
+
+ERROR
+The supplied screenshot decoded JT0028715507205 successfully, then showed a generic PDO/database failure. It was not a camera read failure or a cancellation restriction. That generic response did not include the live SQLSTATE, so the exact hosted exception could not be confirmed from the screenshot alone.
+QA reproduced error 1267/HY000 when older order columns and newer packing columns have different collations. Cross-table identity guards now compare binary values after joining numeric order IDs; they no longer require the database tables to have the same text collation. Original order numbers/shops are copied without changing their stored values. No ALTER TABLE, schema conversion, stock reconciliation or order re-upload is run by this update.
+
+VIEWING VS PACKING
+Scan/search now opens Order Details first when one parcel matches. It shows original Order IDs, latest saved platform status, items/SKUs and quantities without assigning the order or posting stock.
+- Cancelled: found and readable, View Only. No new assignment/takeover/photo completion.
+- Dispatched/after-sales: found and readable, View Only for new packing credit.
+- Completed packing: found and readable; authorized contributors/managers can open existing Packing History.
+- Active pending order: explicit Assign to Me & Open or Take Over remains available.
+Existing assignment/completion guards remain enforced on the backend even if someone manually sends a request. Original stock movements, existing photo history and packed/reward counts are retained.
+
+DIAGNOSTICS
+If an order lookup still raises a database exception, the packer sees a PKLOOK-... reference without raw SQL details. Admin can open Packing Workspace > Module Setup > Lookup Diagnostics (or packer_api.php?action=diagnostics while signed in as Admin). The latest 10 records include phase, normalized order/tracking reference, server timestamp, SQLSTATE and native driver code/message. These details are restricted to Admin; packers cannot fetch them. If database audit logging itself is unavailable, the same reference is sent to the server PHP error log.
+Source lookup errors have a search-specific message. They are not represented as inventory/stock posting failures. The diagnostic records stock_changed=false.
+
+INSTALL
+Local XAMPP: run work/Update_Packing_Order_View.ps1. Requires installed V5.9.89. File hashes/backups/final-manifest checks and copy rollback are included. Wrapper is ASCII and tested with Windows PowerShell 5.1. No database or stock changes by the installer.
+Hostinger/ecom-inventory.rs8cert.com: the local PowerShell command does not deploy to the hosted website. Back up the hosted application/database, then upload the CONTENTS of application/ into the existing application root. Small patch requires V5.9.89. The cumulative ZIP includes earlier application-file updates. Preserve config.php, uploads/, data/ and private photo storage. Refresh the phone page or close/reopen it after uploading.
+
+TEST
+Search the original Order ID or decoded tracking number. A matching Cancelled order should show Order Details / View Only, not an assignment/database error. Confirm that items and quantities are visible and no packing action is offered. Test a genuine pending order separately for the assignment/photo flow.
+The reported production order and tracking were used only as exact-string values in isolated fixtures. This is not evidence that the real hosted order/status was read. QA covered mixed-collation error reproduction and corrected lookup, cancelled/dispatched read-only preview, stock/task count preservation, protected diagnostics and the existing normal packing flow.
