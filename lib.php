@@ -335,6 +335,7 @@ require_once __DIR__.'/unified_wrong_returns.php';
 
 require_once __DIR__.'/nonsellable_sources.php';
 require_once __DIR__.'/packer_core.php';
+require_once __DIR__.'/packer_lookup.php';
 require_once __DIR__.'/packer_photos.php';
 require_once __DIR__.'/packer_reports.php';
 require_once __DIR__.'/packer_charts.php';
