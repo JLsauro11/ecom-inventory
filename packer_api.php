@@ -1,6 +1,6 @@
 <?php
 require __DIR__.'/lib.php';require_login();header('Cache-Control: private, no-store');header('Content-Type: application/json; charset=utf-8');
-try{pk_require();$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']==='POST';$read=['boot','lookup','detail','list','performance','rewards','settings','people','diagnostics'];if(!in_array($a,$read,true)||($a==='lookup'&&$post)){if(!$post)throw new Exception('Use POST.');verify_csrf();}session_write_close();$r=null;
+try{pk_require();$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']==='POST';$read=['boot','lookup','detail','list','performance','rewards','settings','people','diagnostics','photo_followups'];if(!in_array($a,$read,true)||($a==='lookup'&&$post)){if(!$post)throw new Exception('Use POST.');verify_csrf();}session_write_close();$r=null;
  switch($a){
  case 'boot':$r=['user'=>current_user(),'manager'=>pk_manager(),'admin'=>access_profile()==='Admin','ready'=>pk_ready(),'csrf'=>csrf_token(),'gd'=>extension_loaded('gd'),'https'=>(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||in_array($_SERVER['SERVER_NAME']??'',['127.0.0.1','localhost'],true)];if(pk_ready()){$r['totals']=pk_totals($_GET['month']??date('Y-m'));if(pk_manager())$r['indexed']=(int)om_query('SELECT COUNT(*) FROM pk_orders')->fetchColumn();}break;
  case 'setup':pk_setup();$r=['message'=>'Module enabled. Index existing orders next.'];break;
@@ -10,6 +10,7 @@ try{pk_require();$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']
  case 'preview':$r=pk_order_preview($_POST['key']??'',$_POST['q']??'');break;
  case 'diagnostics':$r=pk_lookup_diagnostics();break;
  case 'claim':$r=['id'=>pk_claim($_POST['key']??'',$_POST['q']??'',$_POST['revision']??null,!empty($_POST['take']))];break;
+ case 'photo_followups':$r=pk_photo_followups((int)($_GET['page']??1));break;
  case 'list':$r=pk_list($_GET);break;
  case 'detail':pk_need();$r=pk_detail((int)($_GET['id']??0));break;
  case 'upload':$r=pk_upload($_POST,$_FILES['photo']??null);break;

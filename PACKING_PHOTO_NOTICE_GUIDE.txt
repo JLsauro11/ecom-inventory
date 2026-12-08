@@ -1,0 +1,15 @@
+RS8 V5.9.91 - Clickable Missing Packing Photo Notice - 8 December 2026
+
+PACKER WORKSPACE
+A notice below the packer's daily/monthly totals shows the number of that employee's currently assigned parcels still missing Gayak or Packed evidence. It covers all assignment dates, regardless of the date filter on My Worklist. For example, 50 assigned parcels with only 47 fully documented leaves 3 parcels needing photos.
+Click Tingnan ang Orders to see original Order IDs, platform, tracking and the missing stage. Wala pang photos means both stages are missing. Kulang: Packed means Gayak is already saved. Open Order & Upload goes straight to that assigned parcel's existing packing/photo form. The checklist is paginated ten parcels at a time.
+One combined parcel counts once and displays all original Order IDs. Cancelled parcels, completed packing and parcels now owned by another packer are excluded. Actual received/saved photo records determine the count; an offline queued photo is still pending until the server confirms Saved.
+The notice refreshes when the workspace loads, after saved uploads and when closing the parcel dialog. A checklist Refresh button is also provided. It is an in-app notice, not a push notification or a new reminder/approval workflow. It never creates new assignments, changes stock or computes rewards. Existing completion/assignment/photo permissions remain in force.
+
+INSTALL
+Local XAMPP: run work/Update_Packing_Photo_Notice.ps1. Requires installed V5.9.90. Application files are hash-checked and backed up, with copy rollback on failure. No schema upgrade or database/stock update is run by the installer. Refresh Packing Workspace afterward.
+Hostinger/ecom-inventory.rs8cert.com: a local PowerShell update does not change the hosted website. Back up the hosted application/database, then upload the CONTENTS of application/ from the appropriate ZIP into the existing application folder. The small patch requires V5.9.90; the cumulative ZIP includes earlier application-file updates. Preserve config.php, uploads/, data/ and private photo storage.
+
+TEST
+Assign a real pending parcel to a packer and return to My Packing. The notice should show that parcel. Open the notice, select Open Order & Upload and save Gayak. The parcel stays on the checklist for Packed. Save Packed, then return to My Packing: it should no longer need photos. Test a takeover/cancellation separately: the previous owner/cancelled parcel should not be called out for missing photos.
+Automated QA covered 50 assignments, stage counts, completion removal, cancellation, takeover, old dates, combined parcels, pagination, user scoping, inventory invariance and phone click-through/upload/refresh. No production orders were modified during these tests.

@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.90 Packing Lookup Compatibility & Read-only Order Details - 2026-12-08",
-  "requires": "Installed V5.9.89. Collation-independent identity checks, read-only source order preview and protected lookup diagnostics. File-only update; no stock changes or schema conversion.",
+  "build": "V5.9.91 Clickable Missing Packing Photo Notice - 2026-12-08",
+  "requires": "Installed V5.9.90. Own assigned-parcel missing-photo notice, stage checklist and direct order links. File-only update; no stock, reward or schema changes.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -193,7 +193,7 @@
     "inventory_reset_page.php": "a43d189d3aaa339e0b39646bb0b48b085ed42c26b0b261681888946277731d65",
     "item_code_controls.php": "a9ad3bbc93f7fd2a574f3aaa09d0057c93249bad36364d94cc166aec2b9e9966",
     "item_code_update.php": "63fd5dec11a5b382c174b0099dad4b095ad91dd8562193bd0919b69895ddf0b5",
-    "lib.php": "713602108916344350b7a292b8428734d74afd5c68cd3afac684f55a16998ba4",
+    "lib.php": "9c3d687bbbccfe7ca7483091c92f46c7d828fc84345e69a49f549c5ea35f7faf",
     "login.php": "9393f91f39616a2c266766c222aab4399f302d5a4cd74114fd7518f83b41f5b5",
     "login_a_shell.php": "7a98ec7bb887261f4215e49ba0048c9716b58047e1dab6ce57aadd67bdefe089",
     "logout.php": "b64065c93e3054de6d6cef1fda6e580e0f377f2a449592551d0d89131b5e0acc",
@@ -731,22 +731,24 @@
     "packer_reports.php": "ab92ff15289c57a720e0cdf39b23ebbe2e65202aceae9620f5a7c07cba70b491",
     "packer_charts.php": "9ad44ef4379484bf84c766f95eb5a0980acc022c34b9dbb8efd9f32c7b0ba339",
     "packer_xlsx.php": "607e100022fbafa4917c48bc75166fd0c498a5f1ec63d861f39636cc9a8eab9b",
-    "packer_api.php": "e574f0be2fc6c787c0bf3adefb0ee437156dca2fa7cb92fcf6995cc34418ad5a",
+    "packer_api.php": "485e3f1565399ef8b16b5a9678eefa9bb62cd083253469ba2411ab7783f24e07",
     "packer_photo.php": "8b6e60a4a5294e9b89d896edaf8c09c3c5141200d0b59501e98b73c81778dfdb",
-    "packer.php": "721d9118da98aa16421b50102569057c23f13de050ee00f1c9db9af9562dec2e",
+    "packer.php": "64991f291ae13437f50fe844c79c37437c8897167d8d496734f6722d68db70c2",
     "packing_history.php": "da003ed4b9c8e46535f2dab6df5e649f83eed3aab3f094a9e6e0dbf5ceb29dd2",
     "packer_schema.sql": "e260bfbcefbef791bfc95e11f075b49fc2629dbbf751147ae0942637216ddf9f",
     "packer_manifest.json": "44c651444e494ae313374ef263e94af9b68f1629349769e6af0e5877c4eb7a4d",
-    "packer_sw.js": "a575d7dc2070a672ce18ef9bc94a4490b87ef2ebbd0e249c51e9723e2f5a9c54",
+    "packer_sw.js": "5ba8d2bd2a93a0ab59e57d3402b3cc29e9b8011d3240615fc561619ac9bd3f98",
     "PACKING_GUIDE.txt": "902f861317d2d2b6bce52af7afecd67914ae0ed5f7b0e21bf0a03e4115f762e5",
     "assets/packer.css": "11159bf480349c92506dfba7af6e3f0085696db1f44fda7c891ceac944db7b6e",
-    "assets/packer.js": "bdcb1030b42f870713b190615746adb86c7e666d1a0669a9c75d3ef5168d7bd3",
+    "assets/packer.js": "727c7b489b28950031ed9c6adf410f6e9d0e8f5e58b7afa1acbba401fc3e9b0f",
     "assets/packer_scanner.js": "660b12437b1d747e3e68b8be0685c08cb728140110ad213f167b14b66f8b1d8e",
     "assets/packer_scanner_LICENSE.txt": "306bc450da41244fefb92fec6fba30f27afb9d9b0eaa72b96372c23e2338c612",
     "packer_lookup.php": "5c74514d57da60000e32bf675803736883fab2ab7206ce3c6258fc5248736be7",
     "assets/packer_camera.js": "ed41d2ba09c3c5165cc43e46ddcf46e92f463d03f493491f86169785e13ad6f2",
     "PACKING_SCAN_GUIDE.txt": "0f9ea7bb105fb84c117511513d6634a54aaec1da4b1b9cc8eddac8a23e675534",
     "packer_order_view.php": "d7d6226aea0de9e654c53875b062738a5e69aa1341ff97482908aeb77637b719",
-    "PACKING_ORDER_VIEW_GUIDE.txt": "8ce92a7bbaf168f3f9a80c556855f017627750f42dcd83495028e649e30202f4"
+    "PACKING_ORDER_VIEW_GUIDE.txt": "8ce92a7bbaf168f3f9a80c556855f017627750f42dcd83495028e649e30202f4",
+    "packer_photo_notices.php": "8ba5f7ecc5f76ce35b1b909ada7712069bd832b40c60c582187542d2855a5290",
+    "PACKING_PHOTO_NOTICE_GUIDE.txt": "12e21b54292c43f3d2acd22063577e72077de3baecf095209408561d3ec7897a"
   }
 }
