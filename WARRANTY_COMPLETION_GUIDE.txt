@@ -1,4 +1,4 @@
-RS8 V5.9.93 - Confirmed Warranty Completion
+RS8 V5.9.94 - Confirmed Warranty Completion
 
 SCOPE
 Owner-confirmed replacements already given to customers for exactly:
@@ -10,8 +10,8 @@ WRT-20261126-135901-767-bc57b8
 This repair changes case status to Closed and appends an attributed completion event now. It does not invent the original handover date, receive or release inventory, alter donor/components, reserve stock or repost movements. Original approvals, source remarks, evidence and receipt/replacement fields remain intact. New warranty cases retain their normal workflow.
 
 INSTALLATION
-Local XAMPP: run work/Update_Warranty_Completion.ps1. This verifies and backs up application files and installs V5.9.93. It does not directly modify the database or deploy to Hostinger.
-Hostinger: back up files/database, then upload the contents of application/ in Hostinger_Warranty_Completion_V5.9.93.zip over installed V5.9.92. Preserve config.php, .env, .htaccess, uploads/ and data/. README, patch checksums and baseline JSON are documentation, not application files. Use the cumulative archive only after comparing installed files to its included known baselines.
+Local XAMPP: run work/Update_Warranty_Completion_Fix.ps1. This verifies and backs up application files and installs V5.9.94. It does not directly modify the database or deploy to Hostinger.
+Hostinger: back up files/database, then upload the contents of application/ in Hostinger_Warranty_Completion_V5.9.94.zip over installed V5.9.92 or V5.9.93. Preserve config.php, .env, .htaccess, uploads/ and data/. README, patch checksums and baseline JSON are documentation, not application files. Use the cumulative archive only after comparing installed files to its included known baselines.
 
 CLOSE THE ACTUAL CASES
 1. Sign in as Admin on the site containing the actual warranty records.
@@ -19,10 +19,16 @@ CLOSE THE ACTUAL CASES
 3. Click Close Confirmed Cases - No Stock Posting once.
 4. Expect 4 confirmed case(s) closed. Refresh notifications; these cases disappear from pending. The register shows Closed and View History.
 
-An authenticated Admin POST with CSRF protection is required. Opening a page alone never changes data. The actual Admin is attributed in history. If a case is missing, customer/type/quantity differs, or its status is ineligible, the entire correction stops without changing any case. Do not force it or re-receive/re-release anything. Already Closed cases are safely skipped on repeat submission. Other open warranty cases remain pending.
+An authenticated Admin POST with CSRF protection is required. Opening a page alone never changes data. The actual Admin is attributed in history. If a case is missing, claim type/quantity differs, or its status is ineligible, the entire correction stops without changing any case. Do not force it or re-receive/re-release anything. Already Closed cases are safely skipped on repeat submission. Other open warranty cases remain pending.
 
 CLOSED CASES
 Only details, evidence and history remain. No review, receiving, replacement or closure form is offered, even via an old review URL. Stale previews are discarded; server validation blocks further receiving/release/decision requests. View History is read-only. Original history remains; a new closure event explicitly records stock_changed=false and explains that the physical replacement happened previously.
 
 VALIDATION
-44 isolated QA checks and 22 browser checks passed: exact scope, all-or-nothing validation, Admin/CSRF protection, history and original-field retention, repeat safety, unchanged inventory ledgers, Closed badges and stale-review guards. Production cases were not inspected or changed during preparation.
+46 isolated QA checks and 23 browser checks passed: exact scope, all-or-nothing validation, Admin/CSRF protection, history and original-field retention, repeat safety, unchanged inventory ledgers, Closed badges and stale-review guards. Production cases were not inspected or changed during preparation.
+
+V5.9.94 FIX
+The repair no longer validates copied customer names. It selects only the four exact unique case references and validates claim type, requested/approved quantities and permitted state. Customer names are read from the real records and preserved. A mismatch now shows an actionable error when any targeted case exists; non-Admins see clear Admin-action guidance. The completion panel is also visible on a targeted open case detail page.
+
+LIVE SITE IS SEPARATE
+The PowerShell installer updates C:/xampp/htdocs/ecom-inventory only. It cannot update ecom-inventory.rs8cert.com. For the live site, use Hostinger File Manager for the application document root serving that domain (the folder with the existing index.php and warranty_cases.php). Upload and replace the six files inside application/ from the corrected Hostinger ZIP. Do not create a nested application/ folder. Keep config/uploads/data unchanged. If files do not appear to update, verify the document root and PHP OPcache settings in the hosting panel. Refresh the browser, sign in as Admin, open Warranty Cases and use the one-time closure button. The expected result is four Closed cases, no pending receiving/replacement for them, and complete read-only history.

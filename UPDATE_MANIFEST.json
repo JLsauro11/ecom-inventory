@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.93 Confirmed Warranty Completion - 2026-12-09",
-  "requires": "Installed V5.9.92. File-only installer; authenticated Admin runs targeted historical completion for four confirmed cases. No stock posting.",
+  "build": "V5.9.94 Warranty Completion Notice Fix - 2026-12-09",
+  "requires": "Hosted warranty patch supports V5.9.92 or V5.9.93; local installer verifies V5.9.93. Authenticated Admin closes four exact references. No stock posting.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -24,7 +24,7 @@
     "return_item_scope.php": "2420344d67b3c818e21ee424ccc68b03a376e15cac263b0f06d7981a13fc74f6",
     "return_condition_audit.php": "7c83c903b8dec1cb038234c400d6f1b80b5ff1de149ca79e3dd1d0e09847e3fc",
     "warranty_cases.php": "e20f8ac90dfa41fb9dd3a4471b61a0edb7c5794a16413792a5341333b3a2cd78",
-    "warranty_cases_page.php": "d3fa4706016fcbdd6ca0935d79da5e2d5a6d67dd6215bde19474c420c33a4d90",
+    "warranty_cases_page.php": "eedf9242de3cb08796bf60fb15823e3aca6fb872bdb03d5f9f0b3876e40dd04d",
     "warranty_case_action.php": "26a7ddf3cf0d90280da12021f91cc73bf76a0193a62e52715ad8e4c97a45d42e",
     "assets/warranty_cases.css": "ea97e3df4d68ab9743786731242f71140c71b8431ba14c8f543fb8fda7857657",
     "assets/warranty_cases.js": "ca4f3a71e9983545a732c404a15f19bb6224329d713e0029d520b80d127c9c7d",
@@ -755,7 +755,7 @@
     "assets/account_switch.js": "38d92f0fcc582d8923e0b33e758c91565daa39aef21f5ec2cfb4eb801853ff16",
     "packer_mobile.php": "201565ad3516712893dc5d4880819e787b26fdd6fd2a18885ccc8064fee0e9a7",
     "PACKING_MOBILE_GUIDE.txt": "ac19ef551a69863cae2639fa1868892b81defc4c729daf624855c44c07477e60",
-    "warranty_completion.php": "778f4d68a63920635fe920311141aca962eeb7118a0e64d6899b7a79d2c749e7",
-    "WARRANTY_COMPLETION_GUIDE.txt": "51c948567f02570dfee0ff4aa3b09ea4485fa6a48ff5c1a1d61c4ed09c65ba37"
+    "warranty_completion.php": "ac9e6d6a2b49496db02c6116478ebae21a65101383626d2c977f93b054e7af37",
+    "WARRANTY_COMPLETION_GUIDE.txt": "5cd3e55ea772a9f4851c17943e845c3fb2c98a0c5dfb74a2991b0af89c6cf7a1"
   }
 }
