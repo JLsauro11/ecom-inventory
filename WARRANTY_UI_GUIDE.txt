@@ -1,0 +1,27 @@
+RS8 V5.9.95 - Clean Warranty Cases UI
+
+LOCAL POWERSHELL
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Warranty_UI.ps1"
+This updates local C:/xampp/htdocs/ecom-inventory files only. The installer verifies the installed V5.9.94 hashes, backs up changed files, and supports safe repeat execution. It does not connect to the database, close cases or deploy to Hostinger.
+
+LIVE SITE UPDATE
+Back up the live application files first. For an installed V5.9.94 site, extract Hostinger_Warranty_UI_V5.9.95.zip locally, then use Hostinger File Manager to upload the CONTENTS of application/ into the actual document root for ecom-inventory.rs8cert.com, where its existing index.php resides. Replace matching application files. Do not create a nested application/ directory. Preserve config.php, .env, .htaccess, uploads/ and data/. README and checksum/baseline JSON outside application/ are documentation only.
+The cumulative archive is available for installations missing earlier updates; compare the included baselines before choosing it. Refresh with Ctrl+F5 after the upload. New CSS and shared script URLs include V5.9.95 to avoid stale browser assets.
+
+OVERVIEW
+Every case uses a complete read-only Overview: customer and contact; case reference and recorded date; original order/platform/product; claim type, item, requested/approved quantities and full complaint; decision actor/time; replacement source, SKU/platform/damaged unit/component code where recorded; approval/source remarks; actual receiving and handover records; resolution actor/time/remarks; and a chronological full case narrative. Missing facts are identified honestly; no historical handover date or receipt is invented. Where no receipt/handover was ever recorded, one concise note replaces a grid of empty fields.
+
+HISTORY AND EVIDENCE
+History lists every stored case event, actor, role and exact recorded timestamp. Event details and remarks are visible without opening details toggles. Original inventory before/after evidence is preserved and displayed with correct balance keys. Evidence remains read-only through the existing permission-checked attachment endpoint.
+
+ACTIVE CASES
+Active cases have a context-specific next-step link. Overview itself has no transaction forms. Existing approval edits are secondary when already approved; actual receiving, release and closure still use their existing validation, permissions and stock safeguards. New claim recording and the original physical stock workflow remain available. UI pages never auto-post inventory or reconcile stocks.
+
+CLOSED CASES
+All existing/future Closed cases are read-only. No decision, receiving, replacement or closure form appears, including on saved actions/review URLs. Old session previews are cleared. Existing server-side state checks also reject attempts to receive/release/review a Closed case. Closed cases remain excluded from pending receiving/replacement notifications. Details, evidence and full history remain available.
+
+FOUR ALREADY COMPLETED HISTORICAL CASES
+The large correction panel no longer appears in the register or case details. If the four owner-confirmed cases are still Approved, Admin opens Warranty Cases > Admin tools > Record completion once. Exact reference/type/quantity validation, append-only closure history and duplicate protection remain. Other approved cases are not automatically closed. Already Closed records are skipped. This operation does not create receiving/replacement records or stock movements.
+
+VALIDATION
+Isolated closure tests, full warranty workflow regression and browser tests cover read-only Closed cases, complete Overview and history, normal active-case next steps, Admin-only tools, mobile widths and unchanged stock ledgers. The shared form script now safely skips forms without its expected platform field. Actual live data and deployment were not changed during package preparation.
