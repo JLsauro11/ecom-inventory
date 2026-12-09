@@ -1,11 +1,15 @@
 <?php
 require __DIR__.'/lib.php';require_login();header('Cache-Control: private, no-store');header('Content-Type: application/json; charset=utf-8');
-try{pk_require();$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']==='POST';$read=['boot','lookup','detail','list','performance','rewards','settings','people','diagnostics','photo_followups'];if(!in_array($a,$read,true)||($a==='lookup'&&$post)){if(!$post)throw new Exception('Use POST.');verify_csrf();}session_write_close();$r=null;
+try{pk_require();if(isset($_REQUEST['expected_user'])&&(int)$_REQUEST['expected_user']!==current_user()['id']){http_response_code(409);echo pk_json(['ok'=>false,'error'=>'Account changed. Refresh this page before continuing.','account_changed'=>true]);exit;}$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']==='POST';$read=['boot','lookup','detail','list','performance','rewards','settings','people','diagnostics','photo_followups','workspace','daily'];if(!in_array($a,$read,true)||($a==='lookup'&&$post)){if(!$post)throw new Exception('Use POST.');verify_csrf();}session_write_close();$r=null;
  switch($a){
  case 'boot':$r=['user'=>current_user(),'manager'=>pk_manager(),'admin'=>access_profile()==='Admin','ready'=>pk_ready(),'csrf'=>csrf_token(),'gd'=>extension_loaded('gd'),'https'=>(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||in_array($_SERVER['SERVER_NAME']??'',['127.0.0.1','localhost'],true)];if(pk_ready()){$r['totals']=pk_totals($_GET['month']??date('Y-m'));if(pk_manager())$r['indexed']=(int)om_query('SELECT COUNT(*) FROM pk_orders')->fetchColumn();}break;
  case 'setup':pk_setup();$r=['message'=>'Module enabled. Index existing orders next.'];break;
  case 'index':$r=pk_index_batch((int)($_POST['after']??0));break;
  case 'device':$d=pk_device($_POST['device']??'',$_POST['alias']??'Phone');$r=['id'=>(int)$d['id'],'alias'=>$d['alias_name']];break;
+ case 'workspace':$r=pk_workspace_data($_GET);break;
+ case 'daily':$r=pk_daily_accomplishment($_GET['date']??date('Y-m-d'));break;
+ case 'quick_lookup':$r=pk_quick_lookup($_POST['q']??'');break;
+ case 'mobile_prepare':pk_mobile_indexes();$r=['message'=>'Mobile database indexes ready. Prepare existing search references next.'];break;
  case 'lookup':$r=pk_lookup(($post?$_POST:$_GET)['q']??'',$post);foreach($r as &$v){$t=om_query('SELECT t.id,t.revision,t.owner_id,t.completed_at,u.name owner_name FROM pk_tasks t LEFT JOIN users u ON u.id=t.owner_id WHERE parcel_key=?',[$v['key']])->fetch();$v['task']=$t?:null;}unset($v);break;
  case 'preview':$r=pk_order_preview($_POST['key']??'',$_POST['q']??'');break;
  case 'diagnostics':$r=pk_lookup_diagnostics();break;
@@ -30,4 +34,4 @@ try{pk_require();$a=$_REQUEST['action']??'boot';$post=$_SERVER['REQUEST_METHOD']
  case 'revoke':pk_require(true,true);process_transaction(function(){om_query('UPDATE pk_devices SET revoked_at=NOW() WHERE id=? AND revoked_at IS NULL',[(int)$_POST['id']]);pk_event(null,'Device revoked',['device'=>(int)$_POST['id']]);});$r=['message'=>'Device registration revoked.'];break;
  default:throw new Exception('Unknown packing action.');
  }echo pk_json(['ok'=>true,'data'=>$r]);
-}catch(Throwable $e){http_response_code(400);$message=$e instanceof PDOException?'The record could not be saved. Retry or contact Admin.':$e->getMessage();$diagnostic=null;if($e instanceof PDOException&&in_array($a??'',['lookup','preview'],true)){$diagnostic=pk_lookup_diagnostic($e);$message='Order search is unavailable. Admin diagnostic reference: '.$diagnostic;}echo pk_json(['ok'=>false,'error'=>$message,'diagnostic'=>$diagnostic]);}
+}catch(Throwable $e){http_response_code(400);$message=$e instanceof PDOException?'The record could not be saved. Retry or contact Admin.':$e->getMessage();$diagnostic=null;if($e instanceof PDOException&&in_array($a??'',['lookup','preview','quick_lookup'],true)){$diagnostic=pk_lookup_diagnostic($e);$message='Order search is unavailable. Admin diagnostic reference: '.$diagnostic;}echo pk_json(['ok'=>false,'error'=>$message,'diagnostic'=>$diagnostic]);}

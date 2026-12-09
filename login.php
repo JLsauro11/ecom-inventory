@@ -8,7 +8,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   elseif(($r['approval_status']??'Approved')==='Pending')$err='Your account is Pending Approval. Please wait for an administrator to approve your registration.';
   elseif(($r['approval_status']??'Approved')==='Rejected')$err='Your registration was rejected. Please contact the administrator.';
   elseif(!(int)($r['active']??1))$err='Your account is inactive. Please contact the administrator.';
-  else{login_rate_update($_POST['username']??'','success');session_regenerate_id(true);$_SESSION['uid']=$r['id'];$_SESSION['name']=$r['name'];$_SESSION['role']=$r['role'];header('Location:'.(!empty($r['must_change_password'])?'account_password.php':'index.php'));exit;}
+  else{login_rate_update($_POST['username']??'','success');session_regenerate_id(true);$_SESSION['uid']=$r['id'];$_SESSION['name']=$r['name'];$_SESSION['username']=$r['username'];$_SESSION['role']=$r['role'];header('Location:'.(!empty($r['must_change_password'])?'account_password.php':'index.php'));exit;}
  }catch(Throwable $e){$err=safe_error_message($e);}
 }
 require_once __DIR__.'/login_a_shell.php';login_a_open('Welcome back.','Sign in to manage your inventory.');

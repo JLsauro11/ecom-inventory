@@ -1,0 +1,28 @@
+RS8 V5.9.92 - Switch Account, Mobile Search and Daily Accomplishment
+
+INSTALLATION
+Back up application files and database first. For local XAMPP run work/Update_Packing_Mobile.ps1. This only updates local files; it does not deploy the hosted site.
+For Hostinger upload the contents of application/ from Hostinger_Packing_Mobile_V5.9.92.zip over the same application folder only when V5.9.91 is installed. If earlier updates are missing, use the cumulative archive after comparing installed files with its known baselines. Preserve config.php, .env, .htaccess, data/ and uploads/. Do not upload README, manifests of patch checksums, or installer scripts as application files. Keep a verified backup to restore if needed.
+Refresh the browser. As Admin open Packing Workspace > Module Setup > Prepare Fast Search. This explicitly adds nonunique performance indexes and prepares existing Order ID / Tracking / Package references in resumable batches. It does not post inventory. If interrupted, press again to safely continue/rebuild reference metadata. Existing exact-reference fallback still works on a miss. No whole inventory reconciliation runs just to open the packing page.
+
+SWITCH ACCOUNT
+Use Switch Account beside the packer name or in the account menu on other pages. Select a recent account or enter its username; its password is always required. Only names and usernames are remembered on this browser. Forget List removes that local list.
+Pending photos cause a warning. Wait for Saved where possible. If switching with pending photos, they remain with the original employee and are shown when that employee signs back in. Never clear browser storage while photos are waiting to save. Other open tabs follow the newly verified account; old account requests are rejected. Existing assignments, photos, packing credits and history are preserved. Signing into another account clears the old session drafts, rotates the session ID and CSRF token. Each account retains its existing access profile.
+
+MOBILE SEARCH
+Scan the printed tracking barcode, or enter exact Order ID, Tracking No. or Package ID. One match opens its details immediately. Existing cancelled/closed orders stay searchable for read-only history; eligibility rules still control assignment and packing. Combined parcels retain all original order IDs and count once. Scan Next remains available. One search response includes its preview; workspace counters, worklist and reminders share one response.
+Camera focus and speed still depend on the actual phone, browser, lighting and server. Test over HTTPS using Chrome/Safari on a real phone. No live-server speed guarantee is implied by local tests.
+
+DAILY ACCOMPLISHMENT
+Each account sees its own Assigned, Packed, Needs Photos and Cancelled cards. Tap a card to see the source orders and open their history. Choose a date for previous days. Monthly Packed follows the selected month in My Worklist.
+Assigned / Needs Photos / Cancelled use the chosen assignment or takeover date and current owner. Packed uses actual credited completion date, including work assigned earlier. Combined packages count once. These cards are not an equation: carried-in packing or later cancellation may overlap date groups. Completed physical packing history is retained after a later return/cancellation; reward calculation remains separate. The missing-photo notice continues to include older pending assignments across all dates.
+
+STOCK AND PRIVACY
+No stock receipt, deduction, reservation, return, claim, warranty or reward calculation is changed by this release. Search indexing only updates reference metadata. Daily totals cannot be selected for another employee through the packer endpoint. Passwords are not saved by Switch Account. Packing pictures remain in the existing private, account-bound photo flow.
+
+VERIFY AFTER INSTALLING
+1. Search an existing Order ID and its tracking. Confirm identical original orders and items.
+2. Switch between two test accounts. Check each worklist and daily totals. Wrong passwords must fail.
+3. Queue a test photo offline. Switch accounts after the warning. Verify only its original employee can see or retry it.
+4. Complete Gayak and Packed. Confirm the parcel counts once under the final credited packer and actual completion date.
+5. Check a combined parcel, a cancelled order, and an assignment from yesterday packed today. Verify stock movements remain unchanged.
