@@ -1,0 +1,28 @@
+RS8 V5.9.93 - Confirmed Warranty Completion
+
+SCOPE
+Owner-confirmed replacements already given to customers for exactly:
+WRT-20261126-142007-492-b7be23
+WRT-20261126-141516-927-1de6af
+WRT-20261126-140510-956-802ed7
+WRT-20261126-135901-767-bc57b8
+
+This repair changes case status to Closed and appends an attributed completion event now. It does not invent the original handover date, receive or release inventory, alter donor/components, reserve stock or repost movements. Original approvals, source remarks, evidence and receipt/replacement fields remain intact. New warranty cases retain their normal workflow.
+
+INSTALLATION
+Local XAMPP: run work/Update_Warranty_Completion.ps1. This verifies and backs up application files and installs V5.9.93. It does not directly modify the database or deploy to Hostinger.
+Hostinger: back up files/database, then upload the contents of application/ in Hostinger_Warranty_Completion_V5.9.93.zip over installed V5.9.92. Preserve config.php, .env, .htaccess, uploads/ and data/. README, patch checksums and baseline JSON are documentation, not application files. Use the cumulative archive only after comparing installed files to its included known baselines.
+
+CLOSE THE ACTUAL CASES
+1. Sign in as Admin on the site containing the actual warranty records.
+2. Open Warranty Cases and locate Record Completed Warranty Replacements. Check the four listed case references and customer names.
+3. Click Close Confirmed Cases - No Stock Posting once.
+4. Expect 4 confirmed case(s) closed. Refresh notifications; these cases disappear from pending. The register shows Closed and View History.
+
+An authenticated Admin POST with CSRF protection is required. Opening a page alone never changes data. The actual Admin is attributed in history. If a case is missing, customer/type/quantity differs, or its status is ineligible, the entire correction stops without changing any case. Do not force it or re-receive/re-release anything. Already Closed cases are safely skipped on repeat submission. Other open warranty cases remain pending.
+
+CLOSED CASES
+Only details, evidence and history remain. No review, receiving, replacement or closure form is offered, even via an old review URL. Stale previews are discarded; server validation blocks further receiving/release/decision requests. View History is read-only. Original history remains; a new closure event explicitly records stock_changed=false and explains that the physical replacement happened previously.
+
+VALIDATION
+44 isolated QA checks and 22 browser checks passed: exact scope, all-or-nothing validation, Admin/CSRF protection, history and original-field retention, repeat safety, unchanged inventory ledgers, Closed badges and stale-review guards. Production cases were not inspected or changed during preparation.

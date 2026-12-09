@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.92 Account Switching, Fast Mobile Search and Daily Accomplishment - 2026-12-09",
-  "requires": "Installed V5.9.91. File-only installer. Explicit Admin Prepare Fast Search creates nonunique indexes and reference metadata only. No stock or reward changes.",
+  "build": "V5.9.93 Confirmed Warranty Completion - 2026-12-09",
+  "requires": "Installed V5.9.92. File-only installer; authenticated Admin runs targeted historical completion for four confirmed cases. No stock posting.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -23,9 +23,9 @@
     "return_followup_document.php": "722f1c55674730d1b0baf342f27b67b5713f3b16ac2dfc8e16db2bf6f1b4f0e3",
     "return_item_scope.php": "2420344d67b3c818e21ee424ccc68b03a376e15cac263b0f06d7981a13fc74f6",
     "return_condition_audit.php": "7c83c903b8dec1cb038234c400d6f1b80b5ff1de149ca79e3dd1d0e09847e3fc",
-    "warranty_cases.php": "c105d77cb7e310e50370257c73d243e059cc07f6da3fdef62b0455b53f237a2c",
-    "warranty_cases_page.php": "1faf646c67010a72fd2b8533b895ff598251f9bc2da9340ff3a19f3cc2af1e2c",
-    "warranty_case_action.php": "6dd4ac3fc5f450fb591e37ae04c143174377b50775e15b8c55fc383430e79ef5",
+    "warranty_cases.php": "e20f8ac90dfa41fb9dd3a4471b61a0edb7c5794a16413792a5341333b3a2cd78",
+    "warranty_cases_page.php": "d3fa4706016fcbdd6ca0935d79da5e2d5a6d67dd6215bde19474c420c33a4d90",
+    "warranty_case_action.php": "26a7ddf3cf0d90280da12021f91cc73bf76a0193a62e52715ad8e4c97a45d42e",
     "assets/warranty_cases.css": "ea97e3df4d68ab9743786731242f71140c71b8431ba14c8f543fb8fda7857657",
     "assets/warranty_cases.js": "ca4f3a71e9983545a732c404a15f19bb6224329d713e0029d520b80d127c9c7d",
     "order_status_batches.php": "cc685980abd9a6f62fa1d97af72d0047e7e4d0839f733c5d15e28d7b9bbd06ae",
@@ -754,6 +754,8 @@
     "account_switch.php": "abf679b7512530ae46d59b2e6146c67503d56c8b8acd843070b8a5e702c5a885",
     "assets/account_switch.js": "38d92f0fcc582d8923e0b33e758c91565daa39aef21f5ec2cfb4eb801853ff16",
     "packer_mobile.php": "201565ad3516712893dc5d4880819e787b26fdd6fd2a18885ccc8064fee0e9a7",
-    "PACKING_MOBILE_GUIDE.txt": "ac19ef551a69863cae2639fa1868892b81defc4c729daf624855c44c07477e60"
+    "PACKING_MOBILE_GUIDE.txt": "ac19ef551a69863cae2639fa1868892b81defc4c729daf624855c44c07477e60",
+    "warranty_completion.php": "778f4d68a63920635fe920311141aca962eeb7118a0e64d6899b7a79d2c749e7",
+    "WARRANTY_COMPLETION_GUIDE.txt": "51c948567f02570dfee0ff4aa3b09ea4485fa6a48ff5c1a1d61c4ed09c65ba37"
   }
 }
