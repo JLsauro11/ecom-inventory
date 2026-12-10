@@ -1,0 +1,27 @@
+RS8 V5.9.96 - Platform Stock Transfer Transactions
+
+WHAT CHANGED
+Platform Stock Transfer History now shows one entry per transaction, with date, parent reference, from/to platforms, item count, total quantity, status and preparer. Open View transaction for every original item line, SKU, quantity, source/destination and line reference. Excel and PDF links download the entire transaction. PDF is a native downloadable file, not a browser Print dialog.
+Operations Lead, Admin, Inventory Controller and Auditor keep the same transfer viewing access and can download Excel/PDF. CSR, Fulfillment Packer, Live Producer and Viewer profiles do not gain transfer access. Existing transfer-posting permissions remain unchanged.
+
+EXISTING DATA
+Saved workflow movement IDs link a posted multi-item batch to its child transfer rows, so these rows no longer appear separately in history. Existing batches automatically group without uploading again, updating inventory or rewriting old history. Standalone older transfers without a saved batch relationship stay as their original individual transactions; no grouping is guessed from dates, usernames or a -L suffix. A child transfer ID requested through the new export endpoint resolves to its complete original batch.
+Review/cancelled/reversed records remain visible with their own status. Review quantity is the intended transaction quantity, not the zero posted-unit field. Reversed line references are preserved; partially reversed transactions show that status. Transaction totals represent the original recorded quantities, not current available stock.
+
+LOCAL INSTALL
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Transfer_Transactions.ps1"
+Requires local V5.9.95. This verifies and backs up changed application files, then updates local C:/xampp/htdocs/ecom-inventory. It does not connect to the inventory database and does not deploy to Hostinger. Safe to rerun: already-applied files are verified. No schema migration or special activation is required.
+
+LIVE HOSTINGER
+Back up live files, then extract Hostinger_Transfer_Transactions_V5.9.96.zip and upload the CONTENTS of application/ into the real existing application folder serving ecom-inventory.rs8cert.com, replacing matching files over V5.9.95. Do not create a nested application/ folder. Keep config.php, .env, .htaccess, data/ and uploads/ untouched. Documentation/checksum JSON outside application/ is not an application file. The cumulative ZIP is available for installations missing prior changes and should be compared with its known baselines before use.
+Refresh with Ctrl+F5. Open Platform Stock Transfer History. No re-upload or reposting is needed. The PowerShell command alone cannot update the hosted domain.
+
+VERIFY
+1. Open a transfer with multiple items: it should appear once, and View transaction must contain all its item lines and original references.
+2. Download Excel and PDF. Compare item count, quantities, reason, platforms and prepared/posted actors with the transaction.
+3. Sign in as Operations Lead and verify the same history and downloads.
+4. Check a historical single-item transfer, a Review transaction and a reversed transaction.
+5. Stock balances, reservations and physical totals must remain unchanged while viewing or downloading.
+
+TESTING
+Isolated QA tests verify grouping, no duplicate child rows, no guessed suffix merges, canonical child exports, pagination, current reversal status, roles and unchanged inventory ledgers. Browser tests exercise history/detail, native file downloads, mobile width, header/totals positioning and role permissions including Operations Lead. Excel contents and totals are checked independently; a 100-item, seven-page PDF is checked for every item and repeated page headers and visually inspected. No production data was changed during preparation.
