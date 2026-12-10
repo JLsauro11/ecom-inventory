@@ -1,0 +1,29 @@
+V5.9.97 - Stock Transfer Filters and Document Previews
+
+WHAT CHANGED
+- Compact transaction summary: From -> To, item count, total quantity, reason, people and readable dates.
+- History filters: From Platform and To Platform. For example, Lazada -> Shopee. Clear filters restores all routes.
+- View Excel opens a read-only HTML preview in a new tab, with Download Excel for the real XLSX file.
+- View PDF opens the native browser PDF viewer in a new tab. Use its download control to save the PDF.
+- Every preview/download contains the complete transaction. Existing direct download links still work.
+- Operations Lead has the same permitted history, filters and document viewing/downloads.
+- No stock postings, stock recalculation, schema changes or data migration are performed by this update.
+
+LOCAL XAMPP ONLY
+Run the supplied work/Update_Transfer_Previews.ps1 with powershell.exe -NoProfile -ExecutionPolicy Bypass -File.
+This checks installed V5.9.96 files, backs up changed files, applies the file update and verifies hashes.
+It does not update the remote live site.
+
+LIVE SITE - HOSTINGER
+Use Hostinger_Transfer_Previews_V5.9.97.zip on the V5.9.96 site.
+1. Back up the existing application files in Hostinger.
+2. Extract the ZIP to a temporary folder. Copy the CONTENTS of application/ into the existing app folder containing index.php, replacing matching files.
+3. Do not create an extra application subfolder under the live app. Keep config.php, .env, .htaccess, uploads and data unchanged.
+4. Refresh with Ctrl+F5, open Platform Stock Transfer History, and test From/To filters, View transaction, View Excel and View PDF.
+The ZIP has no credentials, user uploads or application data. No database operation is needed.
+For an older build, the cumulative V5.9.97 package contains prior application updates; review its known baseline manifests before use.
+
+VERIFICATION
+42 core checks and 30 browser checks passed, including Operations Lead access, complete transaction downloads, restricted roles and mobile widths 320/390.
+XLSX files were verified for both items and total quantity. Native PDFs were verified with all 100 test items across multiple pages.
+Live deployment has not been performed by the assistant.

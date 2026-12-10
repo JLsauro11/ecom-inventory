@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.96 Platform Stock Transfer Transaction History and Downloads - 2026-12-10",
-  "requires": "Installed V5.9.95. Read-only transfer transaction history and complete Excel/native PDF downloads. File-only installer; no stock/schema changes.",
+  "build": "V5.9.97 Stock Transfer Filters and Document Previews - 2026-12-10",
+  "requires": "Installed V5.9.96. Read-only From/To filters, compact transaction UI and complete Excel/native PDF previews and downloads. File-only installer; no stock/schema changes.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -128,8 +128,8 @@
     "balance_report_exports.php": "a9bf12e6af509a70faf657bb9ed9859bfc18ccad78f703ed6723eca426a51651",
     "balance_report_pages.php": "ee9384d77809344c45757cb38f5c8e1add76becb3181db50c723204763b617d5",
     "balance_reports.php": "c51feee54eff14fd135948496b138bc407ed1385b9180b5fdffcc90b5c0f2ea4",
-    "batch_document.php": "cd72da65bc582857375eaf5032c55940a94f049965b501dfd45694a436a88dfe",
-    "batch_pages.php": "aec64e5f04ef492ace51b4b283a0ec1b384fca79dce6438789fda9dbf877d161",
+    "batch_document.php": "e774a9cf067d82ab3f8a65778acdde7ae72610e911637b7633ad1d06a3938e7e",
+    "batch_pages.php": "bb00071429674716796539be7359a0015fd8d3797167a008ab6a5fa6889baf57",
     "batch_workflows.php": "84980df91e26ebc39dceae66e0ec8e2984e3794226403e1f4483d1fab8c7b5d3",
     "beginning_history.php": "477a113a940bf6c1f88cc1f0a0a5e19444835a4f4f240618d6f6295887d59380",
     "beginning_review.php": "eb3d40414fd44a2fe9f4237a3daf457b7d228f721a4a46d69931dd2adb022df8",
@@ -759,9 +759,10 @@
     "WARRANTY_COMPLETION_GUIDE.txt": "5cd3e55ea772a9f4851c17943e845c3fb2c98a0c5dfb74a2991b0af89c6cf7a1",
     "warranty_presentation.php": "6aaa10a28abf4e183e6ad62019248b4ab1719b47b39f579c6b24dabebe204e86",
     "WARRANTY_UI_GUIDE.txt": "211eb66e8378b3ad212605d4d6b63332c4f6f3843454797f90c3ccb707adce50",
-    "transfer_transactions.php": "631ce687c5744c90798a3afe525e5bad7c66155dbba3707e7873746fe66936a4",
-    "transfer_document.php": "c70687d1a7c2fbeee6155cea4122e84443dbf78114610019f63c724c92f1b50b",
-    "assets/transfer_transactions.css": "6e7a856d118842814e7b63d1a4fa89583b3d5aeb6c6cacac787674cb2523a74e",
-    "TRANSFER_TRANSACTIONS_GUIDE.txt": "ab7627fd1bbcc67c48829234120e7f31c7a53f96f90770130e23969f625d4b94"
+    "transfer_transactions.php": "67e6e61eefb0b95e65f84a3ea5d781c01f4939abc1b7be047a05ece2dc365950",
+    "transfer_document.php": "240f5c1962dcac0dec65cf23ca7af26bfb6eb8dc7b4fbd5cb76a126dd4d4c1bf",
+    "assets/transfer_transactions.css": "8721a36def8a90c2be0705b9dd88119bcf0b8d8b8992030ccbbde7b92ea33a73",
+    "TRANSFER_TRANSACTIONS_GUIDE.txt": "ab7627fd1bbcc67c48829234120e7f31c7a53f96f90770130e23969f625d4b94",
+    "TRANSFER_PREVIEWS_GUIDE.txt": "b25b947f4d481a5768cece23438831bf0f29a68608b8a414044cf24ef80abb78"
   }
 }
