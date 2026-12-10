@@ -15,7 +15,7 @@ function nsd_snapshot($rows){
  }
  foreach(array_chunk(array_keys($batchIds),400) as $batch){$marks=implode(',',array_fill(0,count($batch),'?'));foreach(om_query('SELECT id,rows_json FROM return_batches WHERE id IN ('.$marks.')',$batch) as $r)$decoded[(int)$r['id']]=json_decode($r['rows_json'],true)?:[];}
  foreach($pending as $r){$bid=(int)$r['batch_id'];$saved=null;foreach($decoded[$bid]??[] as $line)if(hash('sha256','return|'.$bid.'|'.($line['row']??''))===$r['dedupe_key']){$saved=$line;break;}$links[(int)$r['non_sellable_id']][]=['order'=>(string)$r['original_ref'],'platform'=>$r['platform'],'batch_id'=>$bid,'batch_ref'=>$r['batch_ref'],'batch_status'=>$r['status'],'tracking'=>$saved['tracking_no']??'','parcel'=>$saved['receipt_reference']??'','damage_type'=>$saved['damage_type']??'','condition_remarks'=>$saved['condition_remarks']??'','verification'=>($saved['verification_note']??'')?:($saved['quantity_reason']??'')];}
- return ['links'=>$links,'declarations'=>$declarations];
+ foreach($declarations as $id=>$d)if(isset($d['wrong_item_sent']))$links[$id][]=$d['wrong_item_sent'];return ['links'=>$links,'declarations'=>$declarations];
 }
 function nsd_matches($row,$snapshot,$filter,$q=''){
  $links=$snapshot['links'][(int)$row['id']]??[];if($filter['ns_source']!==''&&nsd_source($row,$links)!==$filter['ns_source'])return false;if($filter['ns_from']&&$row['txn_date']<$filter['ns_from'])return false;if($filter['ns_to']&&$row['txn_date']>$filter['ns_to'])return false;

@@ -1,0 +1,44 @@
+V5.9.98 - Wrong Item Sent: Verified Correction and Actual Receiving
+
+RETURN ENTRY
+1. Return and Claims Officer checks the exact original dispatched Order ID (or selects the original order/item from a combined tracking lookup).
+2. Choose Full or Partial Return. Expected quantities must match all entered condition lines.
+3. Select the EXPECTED original SKU and choose Wrong Item Sent.
+4. Open Actual Item / Condition. Select the different actual returned SKU, its Good Item / Damaged / Leak / For Repackaging condition, findings and team-error verification.
+5. Add evidence using the main return attachment field. For different actual SKUs or conditions, add separate lines under the same original order and expected SKU.
+6. Validate, verify the physical parcel reference, review BOTH SKU stock effects, then Confirm & Post once.
+
+STOCK RULES
+- Original Order ID and original dispatch remain intact.
+- Restore the expected SKU using a linked dispatch correction, not a fabricated physical return.
+- Correct the actual SKU dispatch, then receive that actual SKU. Good goes to sellable; Damage/Leak or Repackaging goes to actual-SKU Non-Sellable.
+- All legs, return scope, history, packer link and case outcome share one database transaction.
+- Allocation changes are applied as one net change per SKU, avoiding temporary false negative stock alerts.
+- Repeated submission, stale stock / reservations, changed original source, excess quantities and insufficient actual-SKU stock are blocked.
+- Individual reversal of linked stock legs is blocked. Review the whole correction trail before any later inventory correction.
+
+HISTORY AND PACKER
+- Review and batch history show expected SKU, actual SKU/condition, findings and correction reference. Excel/Print include actual details.
+- Returns Report filters/quantities identify the ACTUAL received SKU. Stock movements retain original Order ID / tracking.
+- Non-Sellable actual items are identified as returns, with parcel and findings.
+- Complete verified Return/Refund scope is accepted and resolved automatically. Other original orders in a combined parcel stay unchanged.
+- The unique completed packing record supplies the credited packer, not a later owner. Missing/ambiguous packing evidence is recorded honestly without inventing attribution.
+- Actual returned parcels lose delivery-success eligibility once through the existing reward calculation. Packed counts/photos and finalized reward history remain intact.
+- A pending Wrong Item incident is linked for existing Operations Lead/Admin validation, reusing an existing pending/approved parcel incident. Extra penalty points are NOT automatically approved.
+- Existing Wrong / Replaced Item Received remains investigation custody only. Prior records are not automatically relabeled or corrected.
+
+LOCAL XAMPP ONLY
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Wrong_Item_Sent.ps1"
+The installer verifies V5.9.97, backs up changed files, copies and verifies the update. No database migration or stock/data correction runs during installation. It does not deploy to the remote site.
+
+LIVE HOSTINGER
+Use Hostinger_Wrong_Item_Sent_V5.9.98.zip on V5.9.97.
+Back up the existing app files. Extract the ZIP in a temporary location, then copy the CONTENTS of application/ into the existing live folder containing index.php, replacing matching files.
+Do not create an extra application subfolder. Keep config.php, .env, .htaccess, uploads and data unchanged. Refresh Ctrl+F5.
+No SQL import or database upgrade is required. Existing stock changes only when the officer confirms a newly verified return.
+The cumulative ZIP includes preceding application updates for older deployments; its known baseline manifests are included for review.
+
+VALIDATION
+220 stock/business checks; 16 integration/rollback/report/access checks; 15 real browser checks; 58 normal return-quantity regression checks; 42 transfer regression checks.
+The browser verified Inventory Controller receiving, mobile dialog, review, posted history, actual-SKU Excel, case resolution and packing history. Excel contents were verified.
+No local installed application or remote live site was changed by the assistant.

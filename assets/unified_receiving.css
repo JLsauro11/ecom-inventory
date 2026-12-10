@@ -52,3 +52,7 @@ dialog.ur-action-dialog.ur-parcel-picker{width:min(1100px,96vw);max-width:96vw}.
 .ur-wrong-details strong{display:block;font-size:12px;color:#6f501e}.ur-wrong-details .ur-wrong-preview{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.ur-wrong-details [data-uw-edit]{margin-top:9px}.ur-action-dialog [data-uw-dialog] textarea{width:100%;box-sizing:border-box}
 
 .ns-damage-note{margin-top:8px;padding:8px;border:1px solid #dce4ec;border-radius:6px;font-size:12px;background:#f8fafc}.ns-damage-note p{margin:0 0 6px;white-space:normal}
+
+.wis-history{border-left:3px solid #d6a44b;padding:10px 14px;margin:8px 0;background:#faf8f2;border-radius:6px}.wis-history p{margin:5px 0;overflow-wrap:anywhere}.wis-history small{display:block;color:var(--muted);margin-bottom:8px}
+
+.ur-review .table th,.ur-form-card .table th{position:static!important;top:auto!important}.ur-review .table td{overflow-wrap:anywhere}.ur-action-dialog [data-wis-form] .oi-ack{display:flex;align-items:flex-start;gap:10px}.ur-action-dialog [data-wis-form] .oi-ack input{flex:0 0 auto;margin-top:3px}
