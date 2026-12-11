@@ -75,9 +75,9 @@ function om_correct($id,$rowNo,$revision,$input){$b=om_upload($id);om_owner($b);
 
 function om_plan($b){
 
- $groups=[];$snapshots=[];$used=[];$m=$b['meta'];foreach($b['rows'] as $r)$groups[$r['order']][]=$r;$out=[];$b['_reference_tracks']=[];foreach($b['rows'] as $line){if(oi_exclusion($b,(string)$line['order']))continue;foreach(or_line_tracking([$line]) as $tracking){$b['_reference_tracks'][$tracking]['refs'][(string)$line['order']]=true;if(($line['reference_type']??'')==='Booking')$b['_reference_tracks'][$tracking]['booking']=true;}}
+ $groups=[];$snapshots=[];$used=[];$negativeDispatchUsed=[];$m=$b['meta'];foreach($b['rows'] as $r)$groups[$r['order']][]=$r;$out=[];$b['_reference_tracks']=[];foreach($b['rows'] as $line){if(oi_exclusion($b,(string)$line['order']))continue;foreach(or_line_tracking([$line]) as $tracking){$b['_reference_tracks'][$tracking]['refs'][(string)$line['order']]=true;if(($line['reference_type']??'')==='Booking')$b['_reference_tracks'][$tracking]['booking']=true;}}
 
- foreach($groups as $no=>$lines){$m=ot_order_meta($b,$no);$o=om_find($b['platform'],$b['shop'],(string)$no);$errors=[];$statuses=array_unique(array_column($lines,'status'));$status=count($statuses)===1?reset($statuses):'Needs Checking';if(in_array('Return / Refund',$statuses,true)&&!array_diff($statuses,['Return / Refund','Shipped','Delivered','Completed']))$status='Return / Refund';$af=(bool)array_filter($lines,fn($r)=>!empty($r['aftersales']));$action='';$tot=[];$postingDate=null;
+ foreach($groups as $no=>$lines){$m=ot_order_meta($b,$no);$o=om_find($b['platform'],$b['shop'],(string)$no);$errors=[];$stockWarnings=[];$statuses=array_unique(array_column($lines,'status'));$status=count($statuses)===1?reset($statuses):'Needs Checking';if(in_array('Return / Refund',$statuses,true)&&!array_diff($statuses,['Return / Refund','Shipped','Delivered','Completed']))$status='Return / Refund';$af=(bool)array_filter($lines,fn($r)=>!empty($r['aftersales']));$action='';$tot=[];$postingDate=null;
 
  try{
  if(!oi_exclusion($b,(string)$no))or_guard_new($b,$lines,$o);
@@ -94,7 +94,7 @@ function om_plan($b){
 
  if($b['kind']==='Register'){
 
- if(!empty($m['late_registration']))$postingDate=rd_late_validate($b,$lines,$tot,$used);elseif($status!=='To Ship')throw new Exception('Only To Ship orders can be registered for fulfillment. For an already-dispatched order, use Review Late-recorded Dispatch.');foreach($tot as $pid=>$qty){$stock=stock_row($pid);$av=om_available($pid,$b['platform'])-($used[$pid]??0);$snapshots['stock'][$pid]=[$stock['current'],platform_qty($b['platform'],$pid),om_reserved($pid),om_reserved($pid,$b['platform'])];if($qty>$av||$qty>om_available($pid)-($used[$pid]??0))throw new Exception('Insufficient unreserved stock for '.$stock['name'].'. Available on '.$b['platform'].': '.$av.'.');}
+ if(!empty($m['late_registration']))$postingDate=rd_late_validate($b,$lines,$tot,$used);elseif($status!=='To Ship')throw new Exception('Only To Ship orders can be registered for fulfillment. For an already-dispatched order, use Review Late-recorded Dispatch.');foreach($tot as $pid=>$qty){$stock=stock_row($pid);$av=om_available($pid,$b['platform'])-($used[$pid]??0);$snapshots['stock'][$pid]=[$stock['current'],platform_qty($b['platform'],$pid),om_reserved($pid),om_reserved($pid,$b['platform'])];if($warning=nos_gate($pid,$qty,$b['platform'],$used[$pid]??0,true))$stockWarnings[]=$warning;}
 
  foreach($tot as $pid=>$qty)$used[$pid]=($used[$pid]??0)+$qty;$action=!empty($m['late_registration'])?'Register & dispatch':'Reserve';
 
@@ -117,7 +117,7 @@ function om_plan($b){
  elseif(oa_deferred($status)||($af&&oa_deferred($o['platform_status'])))$action='Report for Inflow confirmation';
  elseif($status==='Cancelled')$action=$o['posting']==='Posted'?'Cancelled after posting — review receipt/reversal':($o['platform_status']==='Cancelled'&&(int)om_query('SELECT COALESCE(SUM(qty),0) FROM om_reservations WHERE order_id=?',[$o['id']])->fetchColumn()===0?'Unchanged':'Cancel / release');
 
- elseif(in_array($status,['Shipped','Delivered','Completed'],true)&&$o['posting']==='Not Posted'){$action='Dispatch / post';$postingDate=om_dispatch_review_date($lines,$o,$m);foreach($tot as $pid=>$qty){$stock=stock_row($pid);$held=(int)om_query('SELECT qty FROM om_reservations WHERE order_id=? AND product_id=?',[$o['id'],$pid])->fetchColumn();$snapshots['stock'][$pid]=[$stock['current'],platform_qty($b['platform'],$pid),om_reserved($pid),om_reserved($pid,$b['platform'])];if($held!==$qty||$qty>$stock['current']||$qty>platform_qty($b['platform'],$pid)||om_available($pid)<0||om_available($pid,$b['platform'])<0)throw new Exception('Reservation or current stock requires allocation review before posting.');}}
+ elseif(in_array($status,['Shipped','Delivered','Completed'],true)&&$o['posting']==='Not Posted'){$action='Dispatch / post';$postingDate=om_dispatch_review_date($lines,$o,$m);foreach($tot as $pid=>$qty){$stock=stock_row($pid);$held=(int)om_query('SELECT qty FROM om_reservations WHERE order_id=? AND product_id=?',[$o['id'],$pid])->fetchColumn();$snapshots['stock'][$pid]=[$stock['current'],platform_qty($b['platform'],$pid),om_reserved($pid),om_reserved($pid,$b['platform'])];if($held!==$qty)throw new Exception('Reservation quantity does not match the original registered item. Review before posting.');if($warning=nos_gate($pid,$qty,$b['platform'],$negativeDispatchUsed[$pid]??0,false))$stockWarnings[]=$warning;}foreach($tot as $pid=>$qty)$negativeDispatchUsed[$pid]=($negativeDispatchUsed[$pid]??0)+$qty;}
 
  elseif($o['posting']==='Reversed'&&$status!=='Cancelled')throw new Exception('Posting was reversed; review the linked correction before any new dispatch.');
 
@@ -129,7 +129,7 @@ function om_plan($b){
 
  }catch(Throwable $ex){$errors[]=$ex->getMessage();$action='Needs Checking';}
 
- $out[]=['order'=>(string)$no,'order_record'=>$o?:null,'lines'=>$lines,'totals'=>$tot,'status'=>$status,'aftersales'=>$af,'action'=>$action,'errors'=>$errors,'date_details'=>rd_review_dates($lines,$o?:null,$m,$postingDate,$b),'posting_date'=>$postingDate,'exclusion'=>oi_exclusion($b,(string)$no)];
+ $out[]=['order'=>(string)$no,'order_record'=>$o?:null,'lines'=>$lines,'totals'=>$tot,'status'=>$status,'aftersales'=>$af,'action'=>$action,'errors'=>$errors,'stock_warnings'=>$stockWarnings,'date_details'=>rd_review_dates($lines,$o?:null,$m,$postingDate,$b),'posting_date'=>$postingDate,'exclusion'=>oi_exclusion($b,(string)$no)];
 
  }
 

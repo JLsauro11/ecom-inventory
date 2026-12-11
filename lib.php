@@ -53,7 +53,7 @@ function stock_row($pid){
  if($r){$r['current']=(int)$r['beginning']+(int)$r['inflow']-(int)$r['outflow']-(int)$r['condition_out'];$r['nonsellable']=max(0,(int)$r['nonsellable']);$r['physical']=$r['current']+$r['nonsellable'];$r['allocated']=platform_allocated_total($pid);$r['unallocated']=$r['current']-$r['allocated'];$r['reserved']=function_exists('om_reserved')?om_reserved($pid):0;$r['available']=$r['current']-$r['reserved'];}
  return $r;
 }
-function detect_status($qty,$threshold=10){$threshold=$threshold===null?10:max(0,(int)$threshold);if($qty<0)return ['Reconcile','danger'];if($qty==0)return ['Out of Stock','danger'];if($qty<=$threshold)return ['Low Stock','warn'];return ['In Stock','ok'];}
+function detect_status($qty,$threshold=10){$threshold=$threshold===null?10:max(0,(int)$threshold);if($qty<0)return ['Negative Stock','danger'];if($qty==0)return ['Out of Stock','danger'];if($qty<=$threshold)return ['Low Stock','warn'];return ['In Stock','ok'];}
 function platform_allocated_total($pid){$st=db()->prepare('SELECT COALESCE(SUM(qty),0) q FROM platform_stock WHERE product_id=?');$st->execute([(int)$pid]);return (int)$st->fetchColumn();}
 function platform_qty($platform,$pid){$st=db()->prepare('SELECT qty FROM platform_stock WHERE platform=? AND product_id=?');$st->execute([$platform,(int)$pid]);return (int)($st->fetchColumn()?:0);}
 function set_platform_qty($platform,$pid,$qty){stock_platform($platform);$st=db()->prepare('INSERT INTO platform_stock(platform,product_id,qty) VALUES(?,?,?) ON DUPLICATE KEY UPDATE qty=VALUES(qty)');$before=platform_qty($platform,(int)$pid);$st->execute([$platform,(int)$pid,(int)$qty]);if(function_exists('record_stock_event'))record_stock_event($platform,(int)$pid,$before,(int)$qty);}
@@ -348,3 +348,5 @@ require_once __DIR__.'/packer_xlsx.php';
 require_once __DIR__.'/transfer_transactions.php';
 
 require_once __DIR__.'/wrong_item_sent.php';
+
+require_once __DIR__.'/negative_order_stock.php';

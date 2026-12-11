@@ -1,0 +1,28 @@
+V5.9.99 - Total Current Stocks Negative Orders and Platform Cause History
+
+POSTING RULE
+- Exact mapped order quantity may register and dispatch when TOTAL Current Stocks is genuinely insufficient. Example: total 2 pcs, order 5 pcs -> total -3 pcs.
+- Registration reserves only. Actual physical/sellable deduction happens once on confirmed dispatch.
+- If total stock covers the order but its platform allocation / reservations cannot, the order stays Needs Checking. Example: total 10, Shopee 2, order 5 -> transfer allocation to Shopee before posting.
+- No automatic sourcing from another platform. Explicit transfer can recover a destination reservation shortage, provided the source has enough unreserved allocation.
+- Transfers cannot overdraw the source. Return caps, wrong-item corrections, restricted-stock limits, reservation identity, date/cutoff checks and duplicate dispatch protection remain in place.
+- Existing errors / unconfirmed uploads can be reopened for review; no old order is automatically posted by installation.
+
+SCREENS AND HISTORY
+Current Stocks and Platform Inventory show signed negative balances and Negative Stock status/filter. Current Stocks lists negative platform balances with View cause / Order IDs. Platform Inventory offers Negative stock history per negative item.
+The product's Negative Stock History shows platform, exact Order ID, tracking, quantity, platform and total before/after balances, transaction date and recorded actor/time. It distinguishes the order that crosses total zero from later deductions while negative.
+Earlier negative balances are retained, but no historical cause is guessed or fabricated. Existing stock movements remain available.
+Current Stocks Excel preserves signed negative quantities.
+
+LOCAL XAMPP ONLY
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Negative_Stock_Orders.ps1"
+The installer backs up and verifies V5.9.98 application files. It does not connect to the database or deploy to the remote website.
+
+LIVE HOSTINGER
+Use Hostinger_Negative_Stock_Orders_V5.9.99.zip on V5.9.98. Back up the application. Copy the CONTENTS of application/ into the existing live application folder containing index.php, replacing matching files. Keep config.php, .env, .htaccess, uploads and data unchanged. Refresh Ctrl+F5.
+No SQL import/migration is needed. No existing stock is changed by installation.
+A cumulative package is also supplied for older deployments with known baseline manifests for review.
+
+VALIDATION
+64 targeted order/negative/transfer checks, 12 browser checks for Admin and Operations Lead, 220 Wrong Item Sent checks, 58 normal return checks and 42 transfer regression checks. Signed Excel contents and file-only installer rehearsal verified.
+No local installed application or live deployment was performed by the assistant.
