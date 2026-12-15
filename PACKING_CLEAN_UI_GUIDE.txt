@@ -1,0 +1,36 @@
+V5.9.100 - Clean Packing Workspace for Desktop and Mobile - 2026-12-15
+
+WHAT CHANGED
+- Scan / search is first. Enter an Order ID or tracking number, or use Scan Waybill.
+- Four compact daily cards open the same own-account accomplishment lists.
+- Each parcel shows original Order IDs, tracking, Gayak and Packed photo indicators, packer, date/time, status and the appropriate Open / View button.
+- Missing-photo notice includes older active assignments. It opens the exact parcels needing photos.
+- Worklist date, status, exact-reference search and All Dates remain available. Monthly packed total has its own month picker.
+- Account menu groups Switch Account, Account and Sign out. Existing role navigation remains.
+- Layout tested at 320, 390, 600, 768, 1024 and 1440 pixels.
+
+UNCHANGED FUNCTIONS AND ACCESS
+Same APIs, scan/search references, cancelled-order view-only behavior, combined original Order IDs, assignment/takeover, Gayak/Packed capture and gallery uploads, compression, retry queue, timestamps, history and downloads.
+Fulfillment Packer: own daily/monthly counts and permitted parcel actions. Admin / Operations Lead: existing management worklist, performance and rewards. Module Setup stays Admin-only. No access is granted to another role.
+Daily date and worklist date remain independent. Monthly counts retain their existing basis. See How the counts work.
+No stock, reward calculations, ownership rules or database schema changes. Added Packed indicator reads existing active photo metadata only. Archived photo metadata remains saved history; superseded photos do not count as current.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Packing_Clean_UI.ps1"
+Requires installed V5.9.99. Creates a verified file backup and stops if installed files differ. Does not connect to the database. To verify without installing, add -CheckOnly.
+This command updates local XAMPP only; it does NOT update ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up the live application files. Verify the live version is V5.9.99 using UPDATE_MANIFEST.json.
+2. Upload Hostinger_Packing_Clean_UI_V5.9.100.zip and extract outside the live application folder.
+3. Copy the CONTENTS of application/ into the existing live app folder containing index.php, keeping the assets subfolder structure and replacing matching files. Do not upload the outer application folder as a nested app.
+4. Keep config.php, .env, .htaccess, uploads and data unchanged. None are included in the update ZIP.
+5. No SQL import or data migration. Reload Packing Workspace; use Ctrl+F5 on desktop or close/reopen its tab on mobile. Updated static cache version refreshes CSS/JS; authenticated pages/APIs/photos are never cached by it.
+6. Check scan/search, daily cards, missing-photo notice and an assigned parcel on a packer account. Check management tabs with Admin / Operations Lead.
+If the live version is older or customized, review the supplied cumulative ZIP and KNOWN_BASELINES before replacement. Do not overwrite unknown custom changes blindly.
+
+VALIDATION
+64 browser checks: mobile/desktop widths, combined-order lookup, offline photo retry, takeover attribution, photo download and 1 MB limit, monthly/daily filters, role navigation and API restrictions, management reports/downloads, no JavaScript errors.
+8 old-assignment notice/manual scan fallback checks, 8 cancelled-order view checks and 13 mocked camera-control checks.
+Barcode image decoding passed. Physical camera focus and permission behavior still need a real-phone acceptance check.
+PHP/JavaScript syntax, ZIP checksums, unchanged business actions and file-only installer rehearsal verified. No live or installed local deployment performed by the assistant.
