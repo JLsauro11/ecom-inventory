@@ -1,0 +1,42 @@
+V5.9.101 - Cancelled / Failed Delivery Returns: Automatic Resolved / Closed
+2026-12-15
+
+RULE
+For an order already dispatched (Inventory Posting = Posted), a Cancelled or Failed Delivery platform report closes the receiving case automatically ONLY when active posted return receipts match every original dispatched SKU and quantity.
+The conditions selected in Inflow remain authoritative. Good Item stays Sellable; Damaged / Leak and For Repackaging stay Non-Sellable. Example: 12 dispatched, 9 good + 3 damaged posted -> Fully Received, Inspected, Resolved / Closed.
+No customer-reason acceptance or second Close submission is needed for these courier returns.
+Partial returns, review-only/unposted batches, reversed receipts, wrong/unmatched SKU, excess quantities, investigation custody, and unlinked receipts are not proof of full receiving. They require verification. No missing quantity is invented and no receipt is linked by guesswork.
+Pre-dispatch cancellations are excluded. Existing approved paid/no-return claims and normal customer Return / Refund acceptance retain their existing processes.
+
+NEW AND EXISTING CASES
+- New returns close during final posted receipt reconciliation, including the final partial receipt that completes the original order.
+- After installing, open Inflow / Return Cases or Order Monitoring with Admin, Operations Lead or Inventory Controller receiving access. Existing fully posted courier returns are reconciled automatically, including cases with no acceptance journal or an old misleading Accepted outcome.
+- A direct Return Case request also reconciles that exact order.
+- Latest case summary, Monitoring, followup queue and history agree on the closed result. Closed courier cases show read-only details/history and no receiving / case-processing form. The server rejects further case processing for a still-complete closed courier return.
+- Platform status remains Cancelled / Failed Delivery; this is a separate case resolution. No Delivered, successful-sale or paid-claim outcome is fabricated.
+- Old history, remarks, attachments and original stock postings remain. A new linked closure outcome is appended once. Repeated refresh/reconciliation does not add stock or duplicate closure history.
+- Existing recorded claim milestones are preserved; this feature does not approve or pay a claim.
+
+STOCK SAFETY
+Reconciliation changes only workflow metadata, alerts and history. It never calls receiving/posting, changes allocations, adds inflows, creates damaged stock or deducts an order again.
+All four platforms and existing role permissions remain supported. Packing UI V5.9.100 and other prior changes remain included.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Failed_Return_Closure.ps1"
+Requires installed V5.9.100. The installer verifies and backs up files, then applies the patch. It does not connect to the database. Add -CheckOnly to verify without installation.
+The PowerShell command updates LOCAL XAMPP only. It does NOT deploy ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up live application files and database before replacing application code. Verify the installed build in UPDATE_MANIFEST.json is V5.9.100.
+2. Extract Hostinger_Failed_Return_Closure_V5.9.101.zip outside the live app folder.
+3. Copy the CONTENTS of application/ into the current live app folder containing index.php, replacing matching files. Preserve folder structure. Do not create a nested application/ folder.
+4. Keep config.php, .env, .htaccess, uploads and data unchanged. These are excluded from the ZIP.
+5. No SQL import or schema migration. Refresh the browser, then open Return Cases / Inflow or Order Monitoring with a receiving-authorized account to reconcile verified existing cases.
+6. Check the specific case: Fully Received, Inspected, Resolved / Closed; no processing form; original receipt/conditions/history retained. Incomplete or unlinked receipts remain pending for review.
+If live is older/customized, review the cumulative package and KNOWN_BASELINES before replacing files. Do not overwrite unknown custom changes blindly.
+
+VALIDATION
+131 targeted checks across Shopee, Lazada, TikTok and Website: cancelled/failed delivery full and partial receiving, 9 good + 3 damaged, older accepted/no-journal and legacy cases, Admin/Operations Lead/ICO, idempotence, read-only closed cases, invalid/unposted/reversed/incorrect receipts, original history, approved no-return and customer-return acceptance regressions.
+20 browser checks: existing-case repair, case summary/history, Monitoring, followup queue, mobile width, no duplicate events, no JavaScript errors, exact stock-row comparisons before/after repeated requests.
+58 return quantity checks and 220 Wrong Item Sent regression checks passed.
+PHP syntax, ZIP checksums and file-only installer rehearsal verified. No live or installed local deployment was performed by the assistant.

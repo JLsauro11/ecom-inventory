@@ -316,6 +316,7 @@ require_once __DIR__.'/return_followup_page.php';
 require_once __DIR__.'/restricted_controls.php';
 
 require_once __DIR__.'/return_case_outcomes.php';
+require_once __DIR__.'/failed_return_closure.php';
 
 require_once __DIR__.'/return_operations_audit.php';
 

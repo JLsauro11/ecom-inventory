@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.100 Clean Packing Workspace Desktop and Mobile - 2026-12-15",
-  "requires": "Installed V5.9.99. File-only UI update; no database migration. Packing actions and role access preserved.",
+  "build": "V5.9.101 Cancelled and Failed Delivery Return Automatic Closure - 2026-12-15",
+  "requires": "Installed V5.9.100. File-only update; no schema migration. Existing verified complete courier returns reconcile at authorized Return/Inflow/Monitoring requests without stock posting.",
   "files": {
     "outflow_search.php": "f0ca0f06b34b57b470dbcc251eab7deec72787e19e46570076cd115c133589e8",
     "assets/outflow_search.css": "eeaf7a85db8532cf5eac8eb61ec805e17900bdb55ded79bbe5e449bd43b2b679",
@@ -13,13 +13,13 @@
     "assets/return_claims.js": "5059aa9f43024317b4b5e7a7da69a27b4fc7e07e1069377864e566a218ca8ad6",
     "assets/return_claims.css": "66671d8264dbc81b0fe0a4111b47fed05b854a935380fec9029fae92e50fbc88",
     "restricted_controls.php": "9f954d15a03c5cca21d3ed451091e86ddf846be2bcd8e459b6f9d428c91006c7",
-    "return_case_outcomes.php": "5526b3beaea330e373eb2968919affa97abc3ff0e6a9a69ebf0bf429d7a44370",
+    "return_case_outcomes.php": "0734caca71d654691de1bc00fca4936f0b1a7a1e7010c76e745901bcd801eecd",
     "correction_ui.php": "8eed497afe1ddd6340d4c94695cb99f890558733c8a3d842a2d5b8609e9cb25f",
     "assets/operations_controls.css": "2f2d1ac2760d3216a253b0c6cd69efea3e5f480c79430a2714ac9dff1a5ac3d1",
     "return_operations_audit.php": "17dbb7b874bb99aad519e682c4ee55a16b5a8d262f380b0f8d060ee9f2cced3e",
     "receipt_recovery.php": "def85c58b77d2e53bc18a0e053ad23e7ffa4f319e54160a3b42fc522753b71b2",
-    "return_followup.php": "2b2a08be348f63617c9da828c6a85bc99c31c977fbf86759f262d7dd91002f2f",
-    "return_followup_page.php": "f750579070d373a33dda59efee3c2313295fa19b06d15d4e44cbc44c71c7bbc5",
+    "return_followup.php": "a9db52ebafee9e412d431884324c7d2c7369cd2c23faa83897bca277cbe1fc25",
+    "return_followup_page.php": "279b708068ccbb2896eea1dc86e7fb57c9d8d8a1f1418cd97138e4490b9efec4",
     "return_followup_document.php": "722f1c55674730d1b0baf342f27b67b5713f3b16ac2dfc8e16db2bf6f1b4f0e3",
     "return_item_scope.php": "2420344d67b3c818e21ee424ccc68b03a376e15cac263b0f06d7981a13fc74f6",
     "return_condition_audit.php": "e96baf5c90abc5d618b4e70271ca1e84c354e35ceca5b1d094e4f976d4b20be2",
@@ -193,7 +193,7 @@
     "inventory_reset_page.php": "a43d189d3aaa339e0b39646bb0b48b085ed42c26b0b261681888946277731d65",
     "item_code_controls.php": "a9ad3bbc93f7fd2a574f3aaa09d0057c93249bad36364d94cc166aec2b9e9966",
     "item_code_update.php": "63fd5dec11a5b382c174b0099dad4b095ad91dd8562193bd0919b69895ddf0b5",
-    "lib.php": "1cf57fe8594a200e73275ad8758ec4133989a530b890ad8b92f24d8c6c70f3a7",
+    "lib.php": "00d71d6a0c1de7469dce1e5503bd06f622a5aa782ca569c1674d97d509df9987",
     "login.php": "7b8f7b2de0bd638d5cd2c848522b27f8da364b1d5445a43106e41413d21b28fb",
     "login_a_shell.php": "7a98ec7bb887261f4215e49ba0048c9716b58047e1dab6ce57aadd67bdefe089",
     "logout.php": "b64065c93e3054de6d6cef1fda6e580e0f377f2a449592551d0d89131b5e0acc",
@@ -204,7 +204,7 @@
     "negative_page.php": "af7b6ef03ec13b3a0db7a787a906551e7853947c44d7f5212694710f58bcff23",
     "nonsellable_history.php": "f8d4d8a4c8a71195a5f2ccef313cfdee8d23f5ce8cabbb41e651c8445a6bf3e8",
     "notifications.php": "ceb6077950bdc991e8feee3e245cbda6b2f703bf7757abf24ac3359c0c74abaa",
-    "order_aging_workflow.php": "7eb18b403f7050db2cbbad4414afd73c4d38ecdba28ff7dcbc463b253115be13",
+    "order_aging_workflow.php": "b8ead54e3a8e4ce32d9de5dd3e05b50b808650bbbd6b84a8d553f3e0d017044a",
     "order_cancellation_routing.php": "4e026a26217bcb589461a8268a585f1b30078c264616c7dbd46b938aca381f8b",
     "order_columns.php": "924504123ffddbe0a09258e77cd9bdb204c7cbe84aef9b07a592ce78190925d5",
     "order_export_time.php": "4ca556baab5de2dde79c418feb229e2aa183cfbc85cb50ad53f85eae8c271bb6",
@@ -219,7 +219,7 @@
     "order_monitor_reader.php": "3bbd2509f77fc3e8b2fd330acb1c8e695efbdb11c94b5024f19e5451e67bef4a",
     "order_monitor_reports.php": "b9845d26adedf75b9ed07ce601a4beaaeb992f61e708bb042656634fa220cf7e",
     "order_monitor_schema.sql": "700b90250b07199910233aab2c6bfe0210e74e6f66e2bf842999ccac8dc3bc52",
-    "order_monitor_tabs.php": "8e6d2bb4bbd33460dfd581551e899b308c5c1f555083c9b5c28e25d6dbd732b1",
+    "order_monitor_tabs.php": "cd768f19e8c678c92528bb7e17ff85c8f2d60c3e3010ff361f85a51a7e5f75da",
     "order_references.php": "c62a300a321752c075a20599f024ea7102689b37c19bdb181ad175fa21cf8109",
     "order_return_page.php": "653ba0460dfb02fd6f451588b242f867d989402722f39f3edf1dd3342f704849",
     "order_returns.php": "94d07151c7ed90b1c8a5ca12b9975e66735295eed18ddcad33533bab6783046e",
@@ -769,6 +769,8 @@
     "negative_order_stock.php": "81fb821f15579da997f537930217cff7117b9284fa91a707876581a3d0f1085c",
     "NEGATIVE_STOCK_ORDERS_GUIDE.txt": "318144ca88a46841cbbc2caec5af065a8331594c830b7befb312d9fd42b63028",
     "assets/packing_workspace.css": "96656df51353a73b38d0dd15823f31b9662ef614319664b3598793b45ff6d742",
-    "PACKING_CLEAN_UI_GUIDE.txt": "767c74ef48c83e96caebab19303ea4b88538c4e5c73d31b6fd222d895f25d129"
+    "PACKING_CLEAN_UI_GUIDE.txt": "767c74ef48c83e96caebab19303ea4b88538c4e5c73d31b6fd222d895f25d129",
+    "failed_return_closure.php": "aa5d9e28e5a578b5bdf8e59ec1796dc382a65c2250ec5f22d87181b9da866ff0",
+    "FAILED_RETURN_CLOSURE_GUIDE.txt": "4091628112a0701798aae96cf6b5dd3bc97d843b5d20098afbae7d13422129c3"
   }
 }
