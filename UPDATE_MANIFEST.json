@@ -1,6 +1,6 @@
 {
-  "build": "V5.9.102 Outflow Upload History Filters - 2026-12-18",
-  "requires": "Installed V5.9.101. Read-only Outflow Upload History filters. File-only update; no schema or data migration. Stock and existing posting workflows unchanged.",
+  "build": "V5.9.103 Advance Fulfillment Manual Status and Assigned Order ID - 2026-12-18",
+  "requires": "Installed V5.9.102. File-only update; no schema migration. Reviewed manual Advance Fulfillment reference linking and status update share one transaction; existing dispatch/permission rules preserved.",
   "files": {
     "outflow_search.php": "63593a3796de6107b7485abf03f037cf1888d98cde1065d4b5c7461f3f265b46",
     "assets/outflow_search.css": "384ee3b998d142aac7527e595c4a05d22583f02f220af018a9c8bbd505e1b6eb",
@@ -84,7 +84,7 @@
     "assets/logos/tiktok.svg": "32c0a04b9406b61b17f0138a5b5e9d2456de1800de6619d54e64d5a94eba0c53",
     "assets/order_aging.css": "8a98d4ffd55d24a099ee617258807fe37cddce8f041df586fc7413ca1921db48",
     "assets/order_corrections.css": "072d2c821c655e18f2d6256769cd0eedfa1e69d941b97c0342c4c0c3b85773d4",
-    "assets/order_interactions.css": "c0644ea7bc0d3bb12c6ef7382de673d548e3f617a5502e964f1e71440ad3bde7",
+    "assets/order_interactions.css": "a0db5047f83e68faf202fe7d24fa1c9f7775fd546a04f20aa51778d3a53442a2",
     "assets/order_interactions.js": "22fb682d1e829d4e1fde2158ceca9da9259f71d4d0d086d19751b0cb4df06e94",
     "assets/order_monitor.css": "18e3e3b9595ec2b5ea421f2b668f409d29bada0c6a2194884a125b08d255a5b4",
     "assets/order_monitor_tabs.js": "8353d1bdfad31b156d54988f9b821f69f40c00e16fe21b5cbdda6899c2b96975",
@@ -210,7 +210,7 @@
     "order_export_time.php": "4ca556baab5de2dde79c418feb229e2aa183cfbc85cb50ad53f85eae8c271bb6",
     "order_import_v5.php": "8f01c3cae055a4500fbefa32615373c28db48930f9f393a9fa1d45f553d62b55",
     "order_interaction.php": "120f3b6a926ff872e3e173c73ed77710ac7372f506f2b0cba26832619ea9eccf",
-    "order_interactions.php": "b24d9952a960a56923bc6ef0057e2d4083e7154bf637963d066617753eb3eafe",
+    "order_interactions.php": "b5b0b69946fcbb3d612744e1ebb499fc1f8fc9474c07bcfb3b825db425006348",
     "order_item_summary.php": "c27a80959bc26a5663dd16c567e1f06a09ebd80d03bb8ec6d696236c9c593a68",
     "order_monitor.php": "76a6cea7f20b135375c48a947aaae5d6143872b5094fbf2a38ec7afb31606080",
     "order_monitor_action.php": "89ceb3844538a729ec4226676663eff255018f1cbd68e99a7fa1d4050dd75d1d",
@@ -773,6 +773,8 @@
     "failed_return_closure.php": "aa5d9e28e5a578b5bdf8e59ec1796dc382a65c2250ec5f22d87181b9da866ff0",
     "FAILED_RETURN_CLOSURE_GUIDE.txt": "4091628112a0701798aae96cf6b5dd3bc97d843b5d20098afbae7d13422129c3",
     "outflow_history_filters.php": "0aec79b1285abcf34c58b75c79a3a0851efb74bc3f74829c74cc850453c6bc33",
-    "OUTFLOW_HISTORY_FILTERS_GUIDE.txt": "a546cdbe14b9c78aaef9b9bae7f52fed818e43a4f176d496ce3a32ace9c56a79"
+    "OUTFLOW_HISTORY_FILTERS_GUIDE.txt": "a546cdbe14b9c78aaef9b9bae7f52fed818e43a4f176d496ce3a32ace9c56a79",
+    "advance_manual_status.php": "9cb27f440b1bdd18bb6013aecb8b955134cc1f234d9a6e55894166830db7aed6",
+    "ADVANCE_MANUAL_STATUS_GUIDE.txt": "61a89c59d085219794375e24168f9337dab396f640500f93e89148d194ec5995"
   }
 }

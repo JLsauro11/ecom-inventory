@@ -1,0 +1,43 @@
+V5.9.103 - Advance Fulfillment Manual Status + Assigned Order ID
+2026-12-18
+
+WHERE TO USE
+Order Monitoring -> find the Advance Fulfillment / Booking SN -> Actions -> Update Status.
+The same popup now includes:
+- Original Booking SN, retained as the canonical stock/history reference.
+- Assigned Order ID (text, including leading zeros), when supplied by the platform.
+- Add Tracking Number(s); blank preserves existing tracking.
+- Existing status, actual event/dispatch date, reason, review and confirmation.
+Review shows the reference changes and stock effect together. Back restores the pending inputs. One confirmation saves the reference link and status in the same transaction.
+
+RULES
+Admin and Operations Lead can enter assigned ID/tracking in this form, consistent with their existing reference-edit permissions. Existing Inventory Controller manual-status permissions remain; no additional reference-edit permission is granted. Other role access remains unchanged.
+Assigned ID may remain blank if the platform has not assigned one yet; it is not invented. Blank fields preserve existing references.
+Linking or manually verifying To Ship does not add stock, create another order or change held quantities. A first confirmed Shipped / Delivered / Completed follows existing dispatch validation and deducts once. Later status changes / replay do not deduct again.
+Regular orders retain their normal status form. Their separate tracking action remains available.
+Another record's registered ID, assigned alias, prior outflow reference or owned tracking is blocked for review. No automatic record merge is performed.
+Date/cutoff checks, stock/reservation validation, terminal status locks, cancellation acknowledgements, role checks, CSRF, review expiry, stale-preview checks and the inventory write lock remain enforced.
+Reference/status/history/dispatch writes are in one transaction. Preview alone makes no changes. A stale or conflicting confirmation is rejected.
+The original Booking SN, assigned Order ID and tracking remain searchable. Later status files with the linked assigned Order ID use the same original booking. Existing unrelated records / old confirmed uploads are not automatically merged or replayed by installation.
+Original events remain. Linked reference and manual status events record who changed the order, the reason, actual dates and reviewed stock effects.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Advance_Manual_Status.ps1"
+Requires installed V5.9.102. Creates and verifies a file backup before replacement. The installer does not connect to the database. Add -CheckOnly for read-only verification.
+This command updates LOCAL XAMPP ONLY. It does NOT deploy ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up live application files and database. Verify UPDATE_MANIFEST.json is V5.9.102.
+2. Extract Hostinger_Advance_Manual_Status_V5.9.103.zip outside the live application folder.
+3. Copy the CONTENTS of application/ into the existing application folder containing index.php, replacing matching files and preserving assets subfolders.
+4. Keep config.php, .env, .htaccess, uploads and data unchanged. They are excluded from the ZIP.
+5. No SQL import or schema migration. Refresh Ctrl+F5, then open the Advance Fulfillment record's Actions -> Update Status.
+6. Enter its actual assigned Order ID if available, tracking, actual status/date and reason; review references and stock effects before confirming.
+If the assigned ID already has a separate registered order or posted outflow, review that conflict first; do not invent another reference to bypass it.
+For older/customized live builds, review the cumulative package and known baseline manifests before replacement.
+
+VALIDATION
+126 targeted checks: four platforms and Admin/Operations Lead flows; same-status reference linking; first dispatch; direct Completed with actual dispatch date; later assigned-ID status files; duplicate confirmation; leading-zero IDs; conflicts; invalid IDs; role boundaries; stock changes/concurrent ID conflicts; atomic rollback; Back draft; ordinary order form.
+37 browser checks: desktop/mobile form, reference/stock preview, Back, one confirmation, history, search by assigned ID, role access and no JavaScript errors.
+220 Wrong Item Sent, 131 cancelled/failed return closure and 64 negative-stock order regression checks also passed.
+PHP syntax, ZIP checksums and file-only installer rehearsal verified. No live or installed local deployment was performed by the assistant. Forecasting and Sales/Profitability remain on hold.
