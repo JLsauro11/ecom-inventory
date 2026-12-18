@@ -1,0 +1,49 @@
+V5.9.105 - Order Status and Return Process Links
+2026-12-18
+
+SIMPLIFIED ROUTES
+Order Monitoring -> Receive Return -> prefilled Inflow Return Entry -> existing Review / Post.
+Return Case -> Back to Order / Receive Return when more physical receiving is needed.
+Posted Receipt -> Original Order / Return History / Return Batch History.
+Closed order -> View History / Return History; no receiving or status processing action.
+
+CHANGES
+Receive Return carries the exact original internal Order ID, platform and Receive Returns view.
+Old pending_order receiving bookmarks now prefill the same order instead of opening an empty form.
+A different saved unposted edit draft cannot replace the selected order. Explicit Back / Correct Form still opens the selected unposted batch.
+The receiving form links back to its original order. Closed receiving bookmarks show the completed case and history instead of a new receiving form.
+After a reviewed manual status update, the popup includes the appropriate receiving / case links under the existing role permissions.
+Return Case and Return History replace the ambiguous Inspection / Claims link label.
+Case details include Back to Order; receipt links use the existing order_return route supporting unified/current and legacy return batches.
+Posted receipt navigation identifies each original order separately. Multiple orders are grouped under expandable Linked Orders.
+Monitoring includes a Return History link even when its processing menu is removed for Closed cases.
+Closed received cases / approved paid cases remain read only. The server rejects further ordinary follow-up saves against an already completed case.
+Existing tracking / Order ID search, Full / Partial selection, inspection/claim exceptions, date rules, approvals and access profiles remain enforced.
+
+STOCK / HISTORY
+Navigation performs no receiving, staging, dispatch, stock addition or deduction.
+V5.9.104 automatic closure and existing receipt evidence rules remain in place on all four platforms.
+Stock still changes only through the existing reviewed receiving transaction, once.
+Original Order IDs, reported platform statuses, receipt quantities, attachments and movement history remain intact.
+CSR / packers / Viewer do not gain return receiving or claims access. Auditor case/history access remains read only.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Return_Process_Links.ps1"
+Requires installed V5.9.104. Files are backed up and verified before replacement. Add -CheckOnly for read-only verification.
+This command updates LOCAL XAMPP ONLY. It does not deploy ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up live files and database; verify UPDATE_MANIFEST.json is V5.9.104.
+2. Extract Hostinger_Return_Process_Links_V5.9.105.zip outside the live application directory.
+3. Upload the CONTENTS of application/ to the existing live folder containing index.php; replace matching files and retain subfolders.
+4. Preserve config.php, .env, .htaccess, uploads and data; these are excluded from the ZIP.
+5. No SQL import or schema migration. Refresh Ctrl+F5 and test Order Monitoring -> Receive Return -> same original order.
+6. For an already Closed return, open Return History -> View Receipt -> Original Order. No receiving-again action is required.
+For older live builds, review the cumulative package and included known baseline manifests before replacing any customized application files.
+
+VALIDATION
+Four-platform original Order ID/platform routing; old bookmark compatibility; form prefill;
+saved-draft isolation; original order/case/receipt/history return links; Closed form guards;
+role boundaries, safely encoded references, read-only stock invariants and desktop/mobile browser navigation.
+Regressions cover complete/courier returns, Wrong Item Sent, negative stock, quantity checks and advance manual status.
+Only isolated QA data was used; it was cleaned or rolled back. No live or installed local deployment was performed by the assistant.
