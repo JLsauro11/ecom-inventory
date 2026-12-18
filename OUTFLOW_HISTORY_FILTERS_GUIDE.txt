@@ -1,0 +1,37 @@
+V5.9.102 - Outflow Upload History Filters - 2026-12-18
+
+FILTERS
+For Shopee, Lazada, TikTok and Website Outflow -> Upload History:
+- Upload Status: Review, Processing, Confirmed, Cancelled and any other saved upload statuses.
+- Upload Type: Register Orders / Update Status.
+- Uploaded From / Uploaded Through: inclusive date range, using the uploaded date shown in the table.
+- More filters: Uploader, Shop, exact Upload ID, Filename contains, Order Status in File, sort order and 10/20/30/50 rows per page.
+- Existing search still accepts Order ID, tracking number, Package ID, product/SKU, filename and Upload #.
+- Order Status in File searches normalized source-row statuses. It does not mean the order's current Monitoring status. A file with several orders matches if at least one source row has the selected status.
+- Multiple filters intersect. Apply resets the result page; pagination and search preserve filters. Clear Filters resets search and filters for the selected platform.
+- Platform tabs preserve compatible filters and reset pagination and the platform-specific Shop selection.
+- Primary controls stay visible. More filters can collapse. Empty results and invalid date ranges have clear messages.
+- Original View / Review links and existing manual Outflow search remain available. This update targets the four platform Upload History lists; Manual Outflow's separate release-history layout remains unchanged.
+
+READ-ONLY
+Filtering uses bound queries, count + paginated rows, and whitelisted sort/size choices. The unfiltered history no longer loads every upload into memory before pagination.
+No order statuses, reservations, stock, upload validation, processing, confirmation, role permissions, or history records are changed by filtering. Forecasting and Sales/Profitability remain on hold.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Outflow_History_Filters.ps1"
+Requires installed V5.9.101. Makes a verified file backup, then applies matching application files only. No database connection by installer. Add -CheckOnly for a read-only check.
+This command updates LOCAL XAMPP ONLY. It does not deploy ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up the live application. Verify UPDATE_MANIFEST.json is V5.9.101.
+2. Extract Hostinger_Outflow_History_Filters_V5.9.102.zip outside the live app folder.
+3. Copy the CONTENTS of application/ into the existing live application folder containing index.php, replacing matching files. Preserve the assets subfolder structure.
+4. Keep config.php, .env, .htaccess, uploads and data unchanged. These are excluded from the package.
+5. No SQL import or schema migration. Refresh Ctrl+F5, then open Outflow -> platform -> Upload History.
+6. Try Review/Confirmed, a date range, and More filters. Clear Filters and View / Review should still work.
+If the live build is older or customized, review the cumulative package and known baseline manifests before replacement.
+
+VALIDATION
+151 targeted checks: four platforms, each upload status and type, source order statuses, inclusive dates, uploader/shop/exact ID/filename, existing order/tracking/package/SKU search, literal wildcard handling, combined filters, sorting, pagination, invalid/injection inputs, escaped output and stock/reservation/event invariance.
+Desktop/mobile browser checks cover actual form submission, clear, pagination, search, platform tabs, View / Review and Operations Lead access. Details are in Outflow_History_Filters_Validation.json.
+File-only installer rehearsal and ZIP checksums verified. No live or installed local deployment performed by the assistant.
