@@ -1,0 +1,57 @@
+V5.9.104 - Inflow Posted Return Automatic Closure
+2026-12-18
+
+PROCESS
+Inflow -> Manual Inflow -> Receive Returns -> Check Order / Check Tracking ->
+choose Full / Partial Return -> actual SKU quantities split by inspected condition -> Review -> Post.
+No second customer-acceptance or closure step is needed for ordinary, complete returns with no outstanding issue.
+Good Item restores Sellable. Damaged / Leak and For Repackaging go to Non-Sellable under the existing receiving rules.
+Return receiving still posts inventory exactly once. This closure module does not insert/update inventory, reservations or stock movements.
+
+RESULT
+Complete verified ordinary returns show Returned / Closed, leave followups, stop aging, and retain read-only receiving/case/order history.
+The last platform-reported status remains intact in history and case details as Last Platform Report.
+The Monitoring card uses Returned / Closed as the current return outcome and removes its processing action menu.
+Original Order IDs, tracking references, original dispatches, receipt lines, remarks, attachments and actor/timestamps are retained.
+Reconciliation repeats safely without creating another closure journal or stock movement.
+
+EXISTING RECORDS
+After deployment, an authorized Admin / Operations Lead / Inventory Controller opens Inflow or Order Monitoring.
+The existing reconciliation pass automatically examines unfinished orders backed by existing Posted, non-reversed receipts and supported legacy receiving.
+Matching expected SKU quantities close without re-uploading or posting a second return.
+There is no SQL import, no new database table, and no one-off stock adjustment.
+The installer itself changes files only. Existing-data reconciliation occurs on authenticated application use with return receiving access.
+
+GUARDS
+An order must have a verified Posted original dispatch and actual receipt evidence.
+No receipt or status alone, an unposted/reversed batch, unknown original SKU, excess/duplicate quantity, incomplete expected quantity, pending inspection/claim or Wrong / Replaced Item investigation cannot prove ordinary completed receiving.
+For ordinary customer returns, an explicit verified partial selection may complete its selected expected quantities; unrelated retained items are not received.
+A larger known platform/item scope is not silently reduced by a smaller parcel receipt. Existing explicit selected-item verification rules still apply.
+Cancelled / Failed Delivery courier returns retain the stricter full-original-dispatched-quantity rule.
+Existing paid approved claims and Wrong Item Sent stock-correction / packer flows remain separate and unchanged.
+No extra permissions are granted. CSR and packers cannot reconcile inventory return cases.
+
+LOCAL XAMPP
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Monle\Documents\Codex\2026-10-08\c\work\Update_Posted_Return_Closure.ps1"
+Requires installed V5.9.103. Backs up and verifies existing files before replacement.
+Use -CheckOnly for read-only file verification.
+This command updates LOCAL XAMPP ONLY, not ecom-inventory.rs8cert.com.
+
+LIVE HOSTINGER
+1. Back up current live files and database; confirm UPDATE_MANIFEST.json is V5.9.103.
+2. Extract Hostinger_Posted_Return_Closure_V5.9.104.zip outside the live application directory.
+3. Upload the CONTENTS of application/ into the existing live folder containing index.php, replacing matching files and preserving subfolders.
+4. Preserve config.php, .env, .htaccess, uploads and data; none is included in the package.
+5. No SQL migration. Refresh Ctrl+F5 and open Inflow / Order Monitoring using an authorized return receiving account.
+6. Search the returned original Order ID. Complete, matched, issue-free receipts should show Returned / Closed with history and no receiving-again action.
+7. If a case remains open, inspect its original SKU, expected quantity, receipt attribution, reversals or pending claim. Do not re-upload an already Posted return to force closure.
+The cumulative package is for older installations after reviewing its known baseline manifests and any custom live changes.
+
+TESTING
+Isolated QA only: complete Shipped / Delivered / Completed / Return-Refund orders on all four platforms;
+9 Good + 3 Damaged split; explicit partial scope; larger known pending scope; old posted receipt reconciliation;
+legacy receiving; combined-original-order isolation; retained evidence; duplicate submit; reversed/unposted receipts;
+wrong SKU/excess/unknown original/pending claims/inspection and permissions; idempotent stock and history;
+desktop/mobile read-only case, Monitoring badge, search, Inflow form and followup/history display.
+Existing courier closure, Wrong Item Sent, quantity controls, negative-stock dispatch and advance manual status regression checks are included.
+No live or installed local deployment was performed by the assistant.

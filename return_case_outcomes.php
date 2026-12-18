@@ -23,6 +23,7 @@ function rf_accept_return_outcome($t,$input,$remarks){
 // A case may be resolved only against actual posted receipt evidence.
 function rf_return_accepted_record($saved){return !empty($saved['return_decision'])||!empty($saved['return_closed'])||(($saved['claims']??'')==='Closed'&&($saved['inspection']??'')==='Inspected');}
 function rf_accepted_return_totals($t,$saved=null){
+ $saved=$saved??(rf_journal()[$t['key']]??[]);if(in_array($saved['claims']??'',['For Filing of Claim','Claim Filed','Rejected'],true)||($saved['inspection']??'')==='For Inspection'||!empty($saved['claims_required']))return null;if(!empty($saved['posted_return_auto_closed']))return prc_totals($t,$saved);
  if($t['o']&&in_array(oa_reported($t['o'])['status'],['Cancelled','Failed Delivery'],true))return rf_failed_return_totals($t);
  $saved=$saved??(rf_journal()[$t['key']]??[]);if(!rf_return_accepted_record($saved)||!$t['o']||$t['o']['posting']!=='Posted'||(!$t['receipts']&&!$t['legacy']))return null;
  $original=om_existing_totals($t['o']['id']);$scope=ri_scope($t['o']);
@@ -46,5 +47,5 @@ function rf_sync_accepted_returns($candidates=null){
 }
 function rf_sync_return_resolutions(){
  if(!can_action('return_confirm'))return;$render=!empty($GLOBALS['RS8_RENDER_PASS'])&&!db()->inTransaction();if($render&&!empty($GLOBALS['RF_SYNC_RENDER_DONE']))return;
- rf_sync_failed_returns();$candidates=pq_sync_candidates(rf_journal());rf_sync_approved_claims($candidates);rf_sync_accepted_returns($candidates);if($render)$GLOBALS['RF_SYNC_RENDER_DONE']=true;
+ prc_sync_existing();rf_sync_failed_returns();$candidates=pq_sync_candidates(rf_journal());rf_sync_approved_claims($candidates);rf_sync_accepted_returns($candidates);if($render)$GLOBALS['RF_SYNC_RENDER_DONE']=true;
 }

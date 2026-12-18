@@ -1,7 +1,7 @@
 <?php
 // Receipt-backed closure only. This module never posts or changes inventory quantities.
 function rf_failed_return_totals($t){
- $o=$t['o'];if(!$o||$o['posting']!=='Posted'||!in_array(oa_reported($o)['status'],['Cancelled','Failed Delivery'],true)||$t['wrong'])return null;
+ $o=$t['o'];if(prc_issue($t,rf_journal()[$t['key']]??[]))return null;if(!$o||$o['posting']!=='Posted'||!in_array(oa_reported($o)['status'],['Cancelled','Failed Delivery'],true)||$t['wrong'])return null;
  $expected=om_existing_totals($o['id']);if(!$expected||array_filter($expected,fn($q)=>(int)$q<=0))return null;$actual=[];
  foreach(array_merge($t['receipts'],$t['legacy']) as $r){
   // Modern receipts are already filtered to Posted batches and non-reversed rows by rf_target.
